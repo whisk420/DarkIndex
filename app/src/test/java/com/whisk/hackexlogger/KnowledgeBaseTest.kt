@@ -63,6 +63,11 @@ class KnowledgeBaseTest {
             GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.UPLINK, 2)!! +
             GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.STORAGE, 5)!!
         assertEquals(19_325L, upkeep) // "Upkeep 19,325/day (805/hr)"
+        // Raw Dump #298 (2026-11-28): RAM bought up to L4 (server LV 17), next RAM L5 shows "3M"
+        assertEquals(3_000_000L, GameFormulas.crewPartUpgradePrice(GameFormulas.CrewPart.RAM, 5))
+        val upkeepRam4 = upkeep - GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.RAM, 3)!! +
+            GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.RAM, 4)!!
+        assertEquals(28_925L, upkeepRam4) // "Upkeep 28,925/day (1,205/hr)"
     }
 
     @Test
