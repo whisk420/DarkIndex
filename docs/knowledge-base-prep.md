@@ -63,11 +63,11 @@ Numbered in the order the topics appear in the app. ⭐ marks the ones that feed
 times, prices), so they're worth the most. A 📼 Raw Dump of the screen is always the best evidence.
 
 ### Uploads & downloads
-- **Q-03 ⭐ Download times.** How long a download takes by software level and network. First reading (2026-11-27): Lv5 ≈ 343 s, Lv4 ≈ 194 s solo on Ghost Link III (from the Processes page's time left, divided by the measured +75% concurrency).
+- **Q-03 ⭐ Download times.** How long a download takes by software level and network. First reading (2026-11-27): Lv5 ≈ 343 s, Lv4 ≈ 194 s solo on Ghost Link III (from the Processes page's time left, divided by the measured +75% concurrency). (Measured with the crew server's +9% NIC/CPU boost.)
   *To measure:* software and level, your network, and the duration shown.
 
 ### Bypass & crack
-- **Q-04 ⭐ Bypass and crack durations** by level and gap. First reading (2026-11-28): Bypasser 5 vs FW 3/5/7/9 ≈ 8 min / 24 min / 1 h 36 min / 5 h 16 min solo.
+- **Q-04 ⭐ Bypass and crack durations** by level and gap. First reading (2026-11-28): Bypasser 5 vs FW 3/5/7/9 ≈ 8 min / 24 min / 1 h 36 min / 5 h 16 min solo. (Measured with the crew server's +9% NIC/CPU boost.)
   *To measure:* duration shown, your device, both levels, with nothing else running.
 - **Q-05 Rep from a hack.** The guide says up to about 105, scaling with the victim's defence. First readings (2026-11-28, one Lv8 target): bypass at +3 = +10, crack at +2 = +25, a Lv1 Rootkit landing = +15, a steal = 0.
   *To measure:* your rep before and after a bypass and a crack, with both software levels.
