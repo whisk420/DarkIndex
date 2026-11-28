@@ -63,17 +63,18 @@ Numbered in the order the topics appear in the app. ⭐ marks the ones that feed
 times, prices), so they're worth the most. A 📼 Raw Dump of the screen is always the best evidence.
 
 ### Uploads & downloads
-- **Q-03 ⭐ Download times.** How long a download takes by software level and network. First reading (2026-11-27): Lv5 ≈ 343 s, Lv4 ≈ 194 s solo on Ghost Link III (from the Processes page's time left, divided by the measured +75% concurrency).
+- **Q-03 ⭐ Download times.** How long a download takes by software level and network. First reading (2026-11-27): Lv5 ≈ 343 s, Lv4 ≈ 194 s solo on Ghost Link III (from the Processes page's time left, divided by the measured +75% concurrency). (Measured with the crew server's +9% NIC/CPU boost.)
   *To measure:* software and level, your network, and the duration shown.
 
 ### Bypass & crack
-- **Q-04 ⭐ Bypass and crack durations** by level and gap. First reading (2026-11-28): Bypasser 5 vs FW 3/5/7/9 ≈ 8 min / 24 min / 1 h 36 min / 5 h 16 min solo.
+- **Q-04 ⭐ Bypass and crack durations** by level and gap. First reading (2026-11-28): Bypasser 5 vs FW 3/5/7/9 ≈ 8 min / 24 min / 1 h 36 min / 5 h 16 min solo. (Measured with the crew server's +9% NIC/CPU boost.)
   *To measure:* duration shown, your device, both levels, with nothing else running.
 - **Q-05 Rep from a hack.** The guide says up to about 105, scaling with the victim's defence. First readings (2026-11-28, one Lv8 target): bypass at +3 = +10, crack at +2 = +25, a Lv1 Rootkit landing = +15, a steal = 0.
   *To measure:* your rep before and after a bypass and a crack, with both software levels.
 
 ### Antivirus
 - **Q-06 Scan time.** The guide's text and table disagree at device Lv 10 (55 vs 53 min) and Lv 12 (48 vs 45 min).
+  First reading (2026-11-28): device Lv 3 = 120 min exactly, the same at Antivirus Lv 2 and 5 (the AV level doesn't matter). Next: device Lv 4 after the Ghost IV upgrade (the table interpolates 105 min).
   *To measure:* your device and the scan duration, with nothing else running.
 
 ### Proxy & Trace
@@ -91,7 +92,7 @@ times, prices), so they're worth the most. A 📼 Raw Dump of the screen is alwa
   *To measure:* your level and the levels of everyone in a few scans.
 
 ### Leveling
-- **Q-13 XP needed for every level.** Known at Lv 1–12, 20, 30, 35, 38 and 44. Targets' Home screens show `xp / next` too, so any target fills a level.
+- **Q-13 XP needed for every level.** Known at Lv 1–12, 15, 20, 30, 35, 38 and 44. Targets' Home screens show `xp / next` too, so any target fills a level.
   *To measure:* own Home shows `xp / next`; dump it once per level.
 
 ---

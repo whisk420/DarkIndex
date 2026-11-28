@@ -63,6 +63,11 @@ class KnowledgeBaseTest {
             GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.UPLINK, 2)!! +
             GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.STORAGE, 5)!!
         assertEquals(19_325L, upkeep) // "Upkeep 19,325/day (805/hr)"
+        // Raw Dump #298 (2026-11-28): RAM bought up to L4 (server LV 17), next RAM L5 shows "3M"
+        assertEquals(3_000_000L, GameFormulas.crewPartUpgradePrice(GameFormulas.CrewPart.RAM, 5))
+        val upkeepRam4 = upkeep - GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.RAM, 3)!! +
+            GameFormulas.crewPartUpkeep(GameFormulas.CrewPart.RAM, 4)!!
+        assertEquals(28_925L, upkeepRam4) // "Upkeep 28,925/day (1,205/hr)"
     }
 
     @Test
@@ -86,17 +91,17 @@ class KnowledgeBaseTest {
 
     @Test
     fun storePricesMatchEveryRealStorePrice() {
-        // Every real Store price recorded: Raw Dumps #6 and #38 (Lv 19–35) and the R4 reboot run #41–#190 (Lv 1–7)
+        // Every real Store price recorded: Raw Dumps #6 and #38 (Lv 19–35) and the R4 reboot run #41–#295 (Lv 1–8)
         val real = listOf(
-            "Keygen" to listOf(1 to 600, 2 to 1_478, 3 to 2_503, 4 to 3_638, 5 to 4_862, 6 to 6_163, 21 to 31_408, 25 to 39_398, 35 to 61_016),
+            "Keygen" to listOf(1 to 600, 2 to 1_478, 3 to 2_503, 4 to 3_638, 5 to 4_862, 6 to 6_163, 7 to 7_530, 8 to 8_958, 21 to 31_408, 25 to 39_398, 35 to 61_016),
             "Bypasser" to listOf(2 to 1_970, 3 to 3_337, 6 to 8_217, 21 to 41_877, 34 to 78_346),
             "Password Cracker" to listOf(2 to 2_709, 3 to 4_589, 6 to 11_298, 35 to 111_862),
-            "Firewall" to listOf(2 to 1_675, 3 to 2_837, 5 to 5_511, 21 to 35_596, 32 to 61_547),
-            "Password Encryptor" to listOf(2 to 2_303, 19 to 42_973, 34 to 91_567),
+            "Firewall" to listOf(2 to 1_675, 3 to 2_837, 5 to 5_511, 6 to 6_985, 21 to 35_596, 32 to 61_547),
+            "Password Encryptor" to listOf(2 to 2_303, 3 to 3_901, 19 to 42_973, 34 to 91_567),
             "Spam" to listOf(1 to 1_800, 2 to 4_433, 6 to 18_488, 21 to 94_224),
             "Siphon" to listOf(1 to 1_600, 2 to 3_940, 4 to 9_701, 26 to 110_557),
             "Rootkit" to listOf(1 to 1_400, 2 to 3_448, 7 to 17_570),
-            "Antivirus" to listOf(1 to 850, 2 to 2_094, 31 to 73_824),
+            "Antivirus" to listOf(1 to 850, 2 to 2_094, 6 to 8_731, 31 to 73_824),
             "Proxy" to listOf(1 to 765, 2 to 1_885, 21 to 40_046, 28 to 58_207),
             "Trace" to listOf(1 to 765, 2 to 1_885, 30 to 63_669),
         )
@@ -115,7 +120,8 @@ class KnowledgeBaseTest {
             Triple("Rootkit", 1, 280), Triple("Bypasser", 2, 380), Triple("Password Cracker", 2, 523),
             Triple("Antivirus", 1, 170), Triple("Firewall", 2, 323), Triple("Trace", 1, 153), Triple("Siphon", 1, 320),
             Triple("Antivirus", 2, 404), Triple("Password Encryptor", 2, 445),
-            Triple("Spam", 5, 2_691), Triple("Bypasser", 5, 1_196), Triple("Siphon", 3, 1_263), Triple("Password Cracker", 5, 1_645), // Keygen unlocks, #174–#189
+            Triple("Spam", 5, 2_691), Triple("Bypasser", 5, 1_196), Triple("Siphon", 3, 1_263), Triple("Password Cracker", 5, 1_645), Triple("Antivirus", 5, 1_271), // Keygen unlocks, #174–#189
+            Triple("Firewall", 5, 1_017), Triple("Keygen", 7, 1_366), // FW unlock and Keygen purchase, #289–#296
         )
         for ((name, level, xp) in seen) {
             val app = GameFormulas.App.values().first { it.displayName == name }
@@ -148,8 +154,10 @@ class KnowledgeBaseTest {
 
     @Test
     fun keygenFeesMatchLockedRowsOnOwnAppsPage() {
-        // Raw Dump #33: 9 LOCKED copies at Lv 25–42; Raw Dump #173 (R4 run): 8 at Lv 3–5, jumps of 2 to 4
-        for ((fixture, rows) in listOf("own_apps_locked_2026-11-24.txt" to 9, "own_apps_locked_r4_2026-11-27.txt" to 8)) {
+        // Raw Dump #33: 9 LOCKED copies at Lv 25–42; Raw Dump #173 (R4 run): 8 at Lv 3–5, jumps of 2 to 4;
+        // Raw Dump #289: 9 at Lv 5–8, jumps 1 to 5, incl. Proxy (+5 Ghost bonus) keyed from its base Lv1 like Trace
+        for ((fixture, rows) in listOf("own_apps_locked_2026-11-24.txt" to 9, "own_apps_locked_r4_2026-11-27.txt" to 8,
+                "own_apps_locked_r4_lv5_2026-11-28.txt" to 9)) {
         val apps = OwnAppsParser.parse(TestEnv.fixture(fixture).split("\n"))!!
         assertEquals(fixture, rows, apps.lockedPrices.size)
         for ((name, price) in apps.lockedPrices) {

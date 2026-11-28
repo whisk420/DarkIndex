@@ -1,0 +1,84 @@
+// APPS
+Notepad
+Wallet:
+8,621
+Credits:
+145
+SPAM
+32
+/ 32
++4
+Botnet - Farm
+876/hr
+21,024/day
+>
+SIPHON
+24
+73
+DEPLOYED EARNED
+>
+▼ Installed Applications
+List view
+Grid view
+[-]
+Antivirus
+LVL 5
+LOCKEDLVL 8 available2,372 Crypto
+Firewall
+LVL 4
+LOCKEDLVL 5 available827 Crypto
+Password Encryptor
+LVL 2
+LOCKEDLVL 7 available2,625 Crypto
+Proxy 
+ACTIVE
+15h 4m
+LVL 1
+(+5)
+LOCKEDLVL 5 available1,273 Crypto
+Trace
+LVL 1
+LOCKEDLVL 5 available1,273 Crypto
+Bypasser
+LVL 5
+LOCKEDLVL 8 available2,232 Crypto
+Password Cracker
+LVL 5
+LOCKEDLVL 8 available3,069 Crypto
+Spam 
+876/hr
+LVL 5
+LOCKEDLVL 6 available2,774 Crypto
+Rootkit
+LVL 1
+Siphon 
+73 siphoned
+LVL 3
+LOCKEDLVL 7 available4,122 Crypto
+Keygen
+LVL 6
+Notepad
+Message Encryptor
+▼ Consumables
+[-]
+IP Scrambler
+New identity, who dis? Generates a fresh random IP. Current active bypasses against you will fail.
+Use
+x6
+System Purge
+Nuke every virus on your device. No scan, no wait, just gone. Restores 90% of lost reputation.
+Use
+x16
+EMP Pulse
+Kill switch. Cancels all pending processes against you and blocks new ones for 1 hour. 2hr cooldown.
+Use
+x15
+Wallet Shield
+Blocks crypto theft for 24 hours. 48hr cooldown between uses.
+Use
+HOME
+SCAN
+PROCESSES
+APPS
+STORE !
+CREWS
