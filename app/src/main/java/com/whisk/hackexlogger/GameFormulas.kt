@@ -160,7 +160,7 @@ object GameFormulas {
 
     /**
      * Store price of [app] at [level]: ceil(base × level^1.3), then for defensive apps × 0.85 rounded up.
-     * Exact on all 42 real Store prices seen (Lv 1–35, every app; Raw Dumps #6, #38, #41–#134), including
+     * Exact on all 47 real Store prices seen (Lv 1–35, every app; Raw Dumps #6, #38, #41–#295), including
      * Encryptor 19 = 42,973. Replaced a cubic fit that was only right between Lv 15 and 25 (Q-09, 2026-11-27).
      */
     fun storePrice(app: App, level: Int): Int? {
