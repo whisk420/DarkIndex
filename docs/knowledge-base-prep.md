@@ -34,7 +34,7 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 - Keygen & Store prices: the exact price formula, key fees and XP are all measured (2026-11-27)
 
 **Partly done**
-- Botnet & Spam fees: fee, Elite −50% and the Node–Hive prices measured; only the Nexus price is still guide
+- Botnet & Spam fees: fee, Elite −50% and the Node–Hive prices measured; crew-server RAM slots confirmed; only the Nexus price is still guide
 - Uploads & downloads: upload times measured; first download times (Q-03)
 - Bypass & crack: success odds checked against 11 of the game's own on-screen chances (−3 and −4 corrected; −5 assumed by symmetry)
 - Processes: +75% per extra process measured; network and processor pools confirmed

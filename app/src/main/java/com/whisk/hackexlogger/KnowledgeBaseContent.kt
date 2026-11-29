@@ -206,7 +206,7 @@ object KnowledgeBaseContent {
             tip("Every extra Spam raises the fee on all your Spam income, so each new slot adds less than the one before."),
             calc(KbCalculators.BOTNET),
             h("Crew-server RAM"),
-            p("Each RAM level adds 1 Spam slot (max +5) on top of your botnet. Spam in those slots pauses if the server goes offline.", GUIDE),
+            p("Each RAM level adds 1 Spam slot (max +5) on top of your botnet. Spam in those slots pauses if the server goes offline.", CONFIRMED),
         ),
         related = listOf("spam", "crews")
     )
