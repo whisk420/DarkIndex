@@ -70,33 +70,32 @@ object KnowledgeBaseContent {
             ),
             p("A bypass alone already lets you open the device, download software and upload viruses. The crack is only needed for the wallet.", GUIDE),
             h("Recommended routine (the developer's playbook)"),
-            p("This is how the DarkIndex developer plays day to day. It's a recommended playstyle, not a game rule, so adapt it to your own goals."),
+            p("This is how the DarkIndex developer plays day to day: the loop above, step by step, with the reasoning behind each choice. It's a recommended playstyle, not a game rule, so adapt it to your own goals."),
+            h("Step 1: Scan and bypass"),
+            p("While you're actively playing, aim for targets at or below your Bypasser level. Those bypasses are quick and likely to succeed, so you can keep a steady stream of targets moving. When you're ready to log off for the night, flip it: queue up lots of higher-level targets. Their long, riskier bypasses run while you sleep, and the finished ones land in the untagged section of your Processes, ready for the next session."),
+            h("Step 2: Crack, upload viruses, download software"),
+            p("Once you're in, start the password crack, upload your viruses and download any software upgrades the target has."),
             bullets(
                 null,
-                "1. Scan and bypass. While you're playing, pick targets at or below your Bypasser level. When you're ready to log off for the night, queue up lots of higher-level targets instead. They run while you're away and land in the untagged section of your Processes.",
-                "2. Crack, upload, download. Start the password crack, upload your viruses and download the target's software upgrades.",
-                "3. Clear the logs (see below), then disconnect.",
-                "4. Tag the running crack. Tap the edit pencil on the in-progress crack and give it a different colour, so you know the target is already set up. Carry on down your list.",
-                "5. Come back for the cracks. When they finish, work each target the same way (wallet, viruses, logs), and after you disconnect, re-tag it by what it earns. A three-tag setup works well: high earners, at least something, and literally zero income.",
-                "6. Clean your own log too.",
+                "Skip the Siphon on inactive players. Zero rep or zero score means nobody is playing that account, and a Siphon only skims Crypto that moves through it, so it will earn you functionally nothing. Save the slot for someone active.",
+                "If the leaderboard interests you, keep your installed Rootkit at Lv 1. Uploads default to your installed level, so a Lv 1 Rootkit goes on instantly without tapping the level down each time, and every landing is free rep and score.",
+                "Daily missions for uploads or downloads: upload the Lv 1 Rootkit and download the target's Rootkit. Each download just replaces the better copy you downloaded before, so you can repeat it on every target until the mission is done.",
+                "Keeping your Rootkit at Lv 1 or Lv 6 means most targets you hack will have one you can download for those missions. Going past Lv 6 does nothing for the debuff (Lv 6 is already the full −3); the only gain is that a higher Rootkit survives the victim's Antivirus better, so weigh that.",
             ),
-            h("Viruses on the way through"),
+            h("Step 3: Clear the logs"),
+            p("How much you clean depends on the target:"),
             bullets(
                 null,
-                "Zero rep or score means the player is inactive. Don't waste a Siphon on them: it will earn you functionally nothing.",
-                "If the leaderboard interests you, keep your Rootkit at Lv 1. It then uploads instantly at your installed level, without tapping the level down, and every landing is free rep and score.",
-                "Daily missions for uploads or downloads: upload a Lv 1 Rootkit and download the target's Rootkit. Each download simply replaces the better copy you downloaded before, so you can repeat it on every target.",
-                "With your Rootkit at Lv 1 or Lv 6, most targets you hack have one you can download for the mission. Going past Lv 6 is pointless for the debuff (Lv 6 is already the full −3); the only gain is surviving the victim's Antivirus better, so weigh that.",
+                "Only a totally wrecked target, whose log is nothing but page after page of being hacked: wipe the entire log. It's faster than picking through it. Don't do it to anyone else: a fully wiped log tells the owner straight away that they were hacked.",
+                "Clearly active player, whose log shows their own activity rather than page after page of being hacked: do a targeted clean. Delete your lines and the blank space they leave behind, so the log looks untouched and pristine.",
             ),
-            h("Clearing logs"),
-            bullets(
-                null,
-                "Junk target, or they traced you: wipe the entire log.",
-                "Clearly active player, whose log has their own activity rather than page after page of being hacked: do a targeted clean. Delete your lines and the blank space they leave, so the log looks untouched.",
-                "With a clean log, a victim only knows they were hacked if you steal from them and they check their wallet history. That makes a Siphon likely to stick: nothing else points to it.",
-                "The game only suggests a virus scan on the Apps page once a device carries a LOT of viruses, and a scan takes a long time, so most players run Antivirus only when they think they need it, not every few hours.",
-            ),
-            warn("Clean your OWN log as well. If someone sees you stole 5,000 Crypto from an IP and another 5,000 an hour later, they'll go and hack that target themselves."),
+            p("Why bother: with a clean log, the victim only finds out they were hacked if you steal from them and they happen to check their wallet history. Nothing else points to your Siphon, so it's likely to stick around. The game only suggests a virus scan on the Apps page once a LOT of viruses are on a device, and a scan takes a long time, so most players run Antivirus only when they think they need it, not every few hours."),
+            h("Step 4: Disconnect and tag"),
+            p("Once you've disconnected, tap the edit pencil on the in-progress password crack and give it a different colour. That marks the target as already worked, so you can carry on down your list without losing track."),
+            h("Step 5: Come back for the cracks"),
+            p("When the cracks finish, go through each one: take the wallet, then repeat the viruses and log cleaning from Steps 2 and 3. After you disconnect, re-tag the target by what it's worth. A three-tag setup works well: high earners, at least something, and literally zero income. Next time you know exactly who's worth revisiting."),
+            h("Step 6: Clean your own log"),
+            warn("Clean your OWN log as well. If someone sees you stole 5,000 Crypto from an IP and then another 5,000 an hour later, they'll go and hack that target themselves."),
             h("Where progress comes from"),
             facts(
                 f("XP", "Only from spending (upgrades, Keygen unlocks), missions and login streaks. Never from hacking itself", CONFIRMED),
@@ -142,27 +141,30 @@ object KnowledgeBaseContent {
                 },
                 "Crypto/hr for a fresh upload. The rate is fixed at upload. Note the low-victim columns fall at the bottom."
             ),
-            tip("Upload Spam Lv 16 on victims Lv 28 and up: it pays 99/hr and uploads about 13% faster than Lv 17. Lv ${GameFormulas.spamBestCap().first} is the lowest level that reaches the full 100/hr (on victims Lv ${GameFormulas.spamBestCap().second}+), for 1 Crypto/hr more. Your own level doesn't matter."),
-            tip("On low victims, don't upload your highest Spam: it earns less and takes longer. A Lv 7 victim pays most with Lv ${GameFormulas.spamBestLevel(7, 30)} (${GameFormulas.spamIncomePerHour(GameFormulas.spamBestLevel(7, 30), 7)}/hr); a Lv 2 victim with Lv ${GameFormulas.spamBestLevel(2, 30)} (${GameFormulas.spamIncomePerHour(GameFormulas.spamBestLevel(2, 30), 2)}/hr). The card's ⏱ Spam chip and the calculator below show the best level for each target."),
+            bullets(
+                null,
+                "Upload Spam Lv 16 on victims Lv 28 and up: it pays 99/hr and uploads about 13% faster than Lv 17. Lv ${GameFormulas.spamBestCap().first} is the lowest level that reaches the full 100/hr (on victims Lv ${GameFormulas.spamBestCap().second}+), for 1 Crypto/hr more. Your own level doesn't matter.",
+                "On low victims, don't upload your highest Spam: it earns less and takes longer. A Lv 7 victim pays most with Lv ${GameFormulas.spamBestLevel(7, 30)} (${GameFormulas.spamIncomePerHour(GameFormulas.spamBestLevel(7, 30), 7)}/hr); a Lv 2 victim with Lv ${GameFormulas.spamBestLevel(2, 30)} (${GameFormulas.spamIncomePerHour(GameFormulas.spamBestLevel(2, 30), 2)}/hr). The card's ⏱ Spam chip and the calculator below show the best level for each target.",
+            ),
             calc(KbCalculators.SPAM),
             h("Decay"),
-            p("Every deployment has a hidden age clock from its upload. Full rate for days 1–21, then a straight line down to 10% at day 100, which is the floor. Rate = 100% − (day − 21) × 90/79.", GUIDE),
+            p("Every deployment has a hidden age clock from its upload. Full rate for days 1–21, then a straight line down to 10% at day 100, which is the floor. Rate = 100% − (day − 21) × 90/79.", CONFIRMED),
             table(
-                GUIDE, listOf("Day", "Income %"),
+                CONFIRMED, listOf("Day", "Income %"),
                 listOf(1, 21, 30, 40, 50, 60, 70, 80, 90, 100, 150).map { d ->
                     listOf(d.toString(), "${(GameFormulas.spamDecayFactor(d.toDouble()) * 100).toInt()}%")
                 },
-                "Guide: 1–21 100%, 30 90%, 50 67%, 70 44%, 100+ 10%"
+                "1–21 100%, 30 90%, 50 67%, 70 44%, 100+ 10%"
             ),
             bullets(
-                GUIDE,
+                CONFIRMED,
                 "Decay is per deployment, not per victim: re-uploading after an AV wipe or a manual swap starts a fresh 21-day window.",
-                "Scythe device (Slow Burn): your Spam decays half as fast.",
                 "A full botnet of fresh deployments earns several times what the same botnet earns three months later.",
             ),
+            bullets(GUIDE, "Scythe device (Slow Burn): your Spam decays half as fast."),
             h("Swapping an old deployment"),
             bullets(
-                GUIDE,
+                CONFIRMED,
                 "From your own Apps page: uninstall instantly with no access check. Right for dropping a deployment.",
                 "From the victim's device: open their Apps → UPLOAD VIRUS → UNINSTALL → CONFIRM, then upload the new level in the same visit. If their device page loads, your bypass is still valid.",
                 "Never uninstall from your Apps page to replace: if their Firewall rose or they scrambled their IP, you lose a working deployment and can't upload the new one.",
@@ -207,7 +209,7 @@ object KnowledgeBaseContent {
             tip("Every extra Spam raises the fee on all your Spam income, so each new slot adds less than the one before."),
             calc(KbCalculators.BOTNET),
             h("Crew-server RAM"),
-            p("Each RAM level adds 1 Spam slot (max +5) on top of your botnet. Spam in those slots pauses if the server goes offline.", GUIDE),
+            p("Each RAM level adds 1 Spam slot (max +5) on top of your botnet. Spam in those slots pauses if the server goes offline.", CONFIRMED),
         ),
         related = listOf("spam", "crews")
     )
@@ -234,18 +236,20 @@ object KnowledgeBaseContent {
             ),
             tip("Lv 20 skims about 2.6× what Lv 6 does (5.75% vs 2.25%) but takes much longer to upload. Weigh that against how long the victim is likely to stay infected."),
             h("What gets skimmed"),
-            p("Only theft: the Crypto the victim steals from other players. Spam collections are not skimmed.", CONFIRMED),
             bullets(
-                GUIDE,
+                CONFIRMED,
+                "Only theft is skimmed: the Crypto the victim steals from other players. Spam collections are not skimmed.",
                 "Never skimmed (lands straight in cold storage): subscription daily Crypto, Black Market Crypto Stash, login-streak Crypto (days 3 and 5), daily mission Crypto, Watch & Earn Crypto, and the victim's own hot → cold transfers.",
                 "Outbound spending (Store, OC packs, proxy activations) doesn't trigger it either.",
             ),
             h("Strategy"),
-            tip("Quantity is king: siphons on dozens of active, high-level victims compound. A siphon on a whale who hacks a lot earns far more than one on a casual player."),
-            tip("Siphons stack with Spam on the same victim (2 slots: Spam + Siphon is the income pair)."),
+            bullets(
+                null,
+                "Quantity is king: siphons on dozens of active, high-level victims compound. A siphon on a whale who hacks a lot earns far more than one on a casual player.",
+                "Siphons stack with Spam on the same victim (2 slots: Spam + Siphon is the income pair).",
+            ),
             h("Detection"),
             p("After the victim runs AV, a removed siphon disappears from your SIPHON EARNINGS immediately, with all its info: the row and its siphoned total are gone, and the game keeps no history of it. DarkIndex's Siphon Tracker alerts you when a known siphon vanishes after a full scroll.", CONFIRMED),
-            p("The guide says Spam collections and other income are skimmed too. In play only theft has been, though that could still turn out wrong.", null),
         ),
         related = listOf("virusRules", "spam", "antivirus", "darkindex")
     )
@@ -266,9 +270,12 @@ object KnowledgeBaseContent {
                 listOf(listOf("1–2", "−1"), listOf("3–5", "−2"), listOf("6+", "−3 (cap)")),
                 "Measured at Lv 1, 2, 3 and 6. Lv 4–5 must be −2 (between Lv 3 and Lv 6)."
             ),
-            tip("Lv 6 already gives the full −3: a higher rootkit only costs more and uploads slower."),
-            tip("Upload a rootkit after the bypass and before the crack: the crack is then up to 3 levels easier."),
-            tip("Coordinate: one crewmate's high-level rootkit carries the whole crew. Your own lower rootkit on top adds nothing."),
+            bullets(
+                null,
+                "Lv 6 already gives the full −3: a higher rootkit only costs more and uploads slower.",
+                "Upload a rootkit after the bypass and before the crack: the crack is then up to 3 levels easier.",
+                "Coordinate: one crewmate's high-level rootkit carries the whole crew. Your own lower rootkit on top adds nothing.",
+            ),
             calc(KbCalculators.HACK),
         ),
         related = listOf("hacking", "crews", "virusRules")
@@ -461,8 +468,11 @@ object KnowledgeBaseContent {
             p("Your Antivirus level doesn't change how long a scan takes, only your device does. A device Lv 3 scan takes exactly 2 hours.", MEASURED),
             warn("The guide gives two times for device Lv 10 (55 or 53 min) and Lv 12 (48 or 45 min). This table uses the lower ones (Q-06)."),
             calc(KbCalculators.ANTIVIRUS),
-            tip("Scan when you aren't hacking: one running bypass or crack makes the scan take 75% longer."),
-            tip("Behind on Antivirus? Two levels behind still gives an 18% chance per virus per scan, so repeated scans clear an infection eventually."),
+            bullets(
+                null,
+                "Scan when you aren't hacking: one running bypass or crack makes the scan take 75% longer.",
+                "Behind on Antivirus? Two levels behind still gives an 18% chance per virus per scan, so repeated scans clear an infection eventually.",
+            ),
             unknowns("Q-06" to "Scan time at device Lv 8, 10 and 12"),
         ),
         related = listOf("virusRules", "hardware", "processes")
@@ -559,8 +569,11 @@ object KnowledgeBaseContent {
                 "Trace detection gives 15 + (Trace level − 1) rep, capped at 25.",
                 "Ghost device: [UNKNOWN] in logs and immune to Trace.",
             ),
-            tip("Keep a Log Lock (12 Credits) running: an attacker who bypassed you can edit your log and scrub a [TRACED] IP."),
-            tip("Returning to the same victim many times gives their Trace many rolls. Get in, do everything, get out."),
+            bullets(
+                null,
+                "Keep a Log Lock (12 Credits) running: an attacker who bypassed you can edit your log and scrub a [TRACED] IP.",
+                "Returning to the same victim many times gives their Trace many rolls. Get in, do everything, get out.",
+            ),
             unknowns("Q-07" to "Trace vs Proxy unmask chance by level gap"),
         ),
         related = listOf("logs", "scanning", "crews", "reboot")
@@ -674,8 +687,11 @@ object KnowledgeBaseContent {
                 f("Per steal", "No minimum or maximum: take any amount, up to the whole hot wallet", CONFIRMED),
                 f("Per day", "There seems to be a daily maximum; the amount is unknown", UNKNOWN),
             ),
-            tip("Stash right after every steal: tap your Wallet balance at the top of any page, then transfer to cold storage."),
-            tip("Your theft log shows the thief's wallet, not their IP. Match timestamps against \"Device accessed from\" lines to find them."),
+            bullets(
+                null,
+                "Stash right after every steal: tap your Wallet balance at the top of any page, then transfer to cold storage.",
+                "Your theft log shows the thief's wallet, not their IP. Match timestamps against \"Device accessed from\" lines to find them.",
+            ),
             unknowns(
                 "Q-10" to "Cold storage cap at every level",
                 "Q-11" to "The daily steal maximum",
@@ -719,8 +735,11 @@ object KnowledgeBaseContent {
                 "Masked lines (xxx) come from the other player's Proxy; [UNKNOWN] is a Ghost-loadout player.",
                 "Victim logs are editable, so treat odd lines with suspicion.",
             ),
-            tip("Scrape your log often: with only 100 lines kept, a busy day pushes steals off the end."),
-            tip("Wipe your own log after scraping it: anyone who bypasses you can read it and harvest your best targets."),
+            bullets(
+                null,
+                "Scrape your log often: with only 100 lines kept, a busy day pushes steals off the end.",
+                "Wipe your own log after scraping it: anyone who bypasses you can read it and harvest your best targets.",
+            ),
         ),
         related = listOf("proxy", "wallet", "darkindex")
     )

@@ -1,7 +1,7 @@
 # Knowledge Base review
 
 Where the in-app Knowledge Base (📖) stands, what we're still checking, and what to measure next.
-Last updated 2026-11-27.
+Last updated 2026-11-29.
 
 ## How it works
 
@@ -26,15 +26,15 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 
 **Done**
 - Getting started & the core loop
-- Spam virus & income
-- Siphon virus
+- Spam virus & income (income, decay and swapping old deployments confirmed by the developer, 2026-11-29; only the Scythe decay perk is still guide)
+- Siphon virus (what gets skimmed confirmed by the developer, 2026-11-29)
 - Rootkit virus
 - Virus rules (all types)
 - Crews & the crew server (fully measured from the crew's whole server log)
 - Keygen & Store prices: the exact price formula, key fees and XP are all measured (2026-11-27)
 
 **Partly done**
-- Botnet & Spam fees: fee, Elite −50% and the Node–Hive prices measured; only the Nexus price is still guide
+- Botnet & Spam fees: fee, Elite −50% and the Node–Hive prices measured; crew-server RAM slots confirmed; only the Nexus price is still guide
 - Uploads & downloads: upload times measured; first download times (Q-03)
 - Bypass & crack: success odds checked against 11 of the game's own on-screen chances (−3 and −4 corrected; −5 assumed by symmetry)
 - Processes: +75% per extra process measured; network and processor pools confirmed

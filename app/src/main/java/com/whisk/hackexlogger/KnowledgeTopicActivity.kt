@@ -63,7 +63,12 @@ class KnowledgeTopicActivity : AppCompatActivity() {
         content = findViewById(R.id.topicContent)
 
         content.addView(card(KbViews.text(this, topic.overview, "#e2e8f0", 15f)))
-        for (block in topic.blocks) content.addView(render(block))
+        for (item in KbLayout.group(topic.blocks)) content.addView(
+            when (item) {
+                is KbLayout.Item.Prose -> proseBox(item.blocks)
+                is KbLayout.Item.Single -> render(item.block)
+            }
+        )
         if (topic.related.isNotEmpty()) content.addView(related(topic.related))
     }
 
@@ -94,13 +99,7 @@ class KnowledgeTopicActivity : AppCompatActivity() {
         is KbBlock.Heading -> KbViews.text(this, block.text, "#38bdf8", 17f, bold = true).apply {
             setPadding(0, dp(10), 0, dp(8))
         }
-        is KbBlock.Para -> withBadge(block.source, KbViews.text(this, block.text, "#cbd5e1", 14f)).apply {
-            (layoutParams as? LinearLayout.LayoutParams)?.bottomMargin = dp(10)
-        }
-        is KbBlock.Bullets -> card(*buildList<View> {
-            block.source?.let { add(KbViews.badgeRow(this@KnowledgeTopicActivity, it)) }
-            block.items.forEach { add(KbViews.text(this@KnowledgeTopicActivity, "•  $it", "#cbd5e1", 14f).apply { setPadding(0, dp(3), 0, dp(3)) }) }
-        }.toTypedArray())
+        is KbBlock.Para, is KbBlock.Bullets -> proseBox(listOf(block))
         is KbBlock.Facts -> card(*block.facts.mapIndexed { i, f -> factRow(f, i > 0) }.toTypedArray())
         is KbBlock.Table -> table(block)
         is KbBlock.Tip -> card(KbViews.text(this, "💡  ${block.text}", "#fde68a", 14f), background = "#1c1708", stroke = "#854d0e")
@@ -109,13 +108,26 @@ class KnowledgeTopicActivity : AppCompatActivity() {
         is KbBlock.Unknowns -> unknowns(block)
     }
 
-    /** A view with a source badge above it (or the view alone when [source] is null). */
-    private fun withBadge(source: KbSource?, view: View): LinearLayout = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        if (source != null) addView(KbViews.badgeRow(this@KnowledgeTopicActivity, source))
-        addView(view)
-    }
+    /**
+     * One box for a run of paragraphs and bullet lists. A source badge is shown at the top and again wherever the
+     * source changes inside the box.
+     */
+    private fun proseBox(blocks: List<KbBlock>): View = card(*buildList<View> {
+        var shown: KbSource? = null
+        blocks.forEachIndexed { i, b ->
+            val source = (b as? KbBlock.Para)?.source ?: (b as? KbBlock.Bullets)?.source
+            if (source != null && source != shown) add(KbViews.badgeRow(this@KnowledgeTopicActivity, source))
+            shown = source
+            val gap = if (i > 0) dp(8) else 0
+            when (b) {
+                is KbBlock.Para -> add(KbViews.text(this@KnowledgeTopicActivity, b.text, "#cbd5e1", 14f).apply { setPadding(0, gap, 0, dp(2)) })
+                is KbBlock.Bullets -> b.items.forEachIndexed { j, item ->
+                    add(KbViews.text(this@KnowledgeTopicActivity, "•  $item", "#cbd5e1", 14f).apply { setPadding(0, if (j == 0) maxOf(gap, dp(3)) else dp(3), 0, dp(3)) })
+                }
+                else -> {}
+            }
+        }
+    }.toTypedArray())
 
     private fun factRow(fact: KbFact, divider: Boolean): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
