@@ -1,7 +1,7 @@
 # Knowledge Base review
 
 Where the in-app Knowledge Base (📖) stands, what we're still checking, and what to measure next.
-Last updated 2026-11-27.
+Last updated 2026-11-29.
 
 ## How it works
 
@@ -26,7 +26,7 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 
 **Done**
 - Getting started & the core loop
-- Spam virus & income
+- Spam virus & income (income, decay and swapping old deployments confirmed by the developer, 2026-11-29; only the Scythe decay perk is still guide)
 - Siphon virus
 - Rootkit virus
 - Virus rules (all types)

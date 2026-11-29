@@ -145,23 +145,23 @@ object KnowledgeBaseContent {
             tip("On low victims, don't upload your highest Spam: it earns less and takes longer. A Lv 7 victim pays most with Lv ${GameFormulas.spamBestLevel(7, 30)} (${GameFormulas.spamIncomePerHour(GameFormulas.spamBestLevel(7, 30), 7)}/hr); a Lv 2 victim with Lv ${GameFormulas.spamBestLevel(2, 30)} (${GameFormulas.spamIncomePerHour(GameFormulas.spamBestLevel(2, 30), 2)}/hr). The card's ⏱ Spam chip and the calculator below show the best level for each target."),
             calc(KbCalculators.SPAM),
             h("Decay"),
-            p("Every deployment has a hidden age clock from its upload. Full rate for days 1–21, then a straight line down to 10% at day 100, which is the floor. Rate = 100% − (day − 21) × 90/79.", GUIDE),
+            p("Every deployment has a hidden age clock from its upload. Full rate for days 1–21, then a straight line down to 10% at day 100, which is the floor. Rate = 100% − (day − 21) × 90/79.", CONFIRMED),
             table(
-                GUIDE, listOf("Day", "Income %"),
+                CONFIRMED, listOf("Day", "Income %"),
                 listOf(1, 21, 30, 40, 50, 60, 70, 80, 90, 100, 150).map { d ->
                     listOf(d.toString(), "${(GameFormulas.spamDecayFactor(d.toDouble()) * 100).toInt()}%")
                 },
-                "Guide: 1–21 100%, 30 90%, 50 67%, 70 44%, 100+ 10%"
+                "1–21 100%, 30 90%, 50 67%, 70 44%, 100+ 10%"
             ),
             bullets(
-                GUIDE,
+                CONFIRMED,
                 "Decay is per deployment, not per victim: re-uploading after an AV wipe or a manual swap starts a fresh 21-day window.",
-                "Scythe device (Slow Burn): your Spam decays half as fast.",
                 "A full botnet of fresh deployments earns several times what the same botnet earns three months later.",
             ),
+            bullets(GUIDE, "Scythe device (Slow Burn): your Spam decays half as fast."),
             h("Swapping an old deployment"),
             bullets(
-                GUIDE,
+                CONFIRMED,
                 "From your own Apps page: uninstall instantly with no access check. Right for dropping a deployment.",
                 "From the victim's device: open their Apps → UPLOAD VIRUS → UNINSTALL → CONFIRM, then upload the new level in the same visit. If their device page loads, your bypass is still valid.",
                 "Never uninstall from your Apps page to replace: if their Firewall rose or they scrambled their IP, you lose a working deployment and can't upload the new one.",
