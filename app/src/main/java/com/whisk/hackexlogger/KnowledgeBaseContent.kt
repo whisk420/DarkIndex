@@ -233,9 +233,9 @@ object KnowledgeBaseContent {
             ),
             tip("Lv 20 skims about 2.6× what Lv 6 does (5.75% vs 2.25%) but takes much longer to upload. Weigh that against how long the victim is likely to stay infected."),
             h("What gets skimmed"),
-            p("Only theft: the Crypto the victim steals from other players. Spam collections are not skimmed.", CONFIRMED),
             bullets(
-                GUIDE,
+                CONFIRMED,
+                "Only theft is skimmed: the Crypto the victim steals from other players. Spam collections are not skimmed.",
                 "Never skimmed (lands straight in cold storage): subscription daily Crypto, Black Market Crypto Stash, login-streak Crypto (days 3 and 5), daily mission Crypto, Watch & Earn Crypto, and the victim's own hot → cold transfers.",
                 "Outbound spending (Store, OC packs, proxy activations) doesn't trigger it either.",
             ),
@@ -244,7 +244,6 @@ object KnowledgeBaseContent {
             tip("Siphons stack with Spam on the same victim (2 slots: Spam + Siphon is the income pair)."),
             h("Detection"),
             p("After the victim runs AV, a removed siphon disappears from your SIPHON EARNINGS immediately, with all its info: the row and its siphoned total are gone, and the game keeps no history of it. DarkIndex's Siphon Tracker alerts you when a known siphon vanishes after a full scroll.", CONFIRMED),
-            p("The guide says Spam collections and other income are skimmed too. In play only theft has been, though that could still turn out wrong.", null),
         ),
         related = listOf("virusRules", "spam", "antivirus", "darkindex")
     )

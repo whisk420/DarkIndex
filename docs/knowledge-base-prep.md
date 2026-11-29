@@ -27,7 +27,7 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 **Done**
 - Getting started & the core loop
 - Spam virus & income (income, decay and swapping old deployments confirmed by the developer, 2026-11-29; only the Scythe decay perk is still guide)
-- Siphon virus
+- Siphon virus (what gets skimmed confirmed by the developer, 2026-11-29)
 - Rootkit virus
 - Virus rules (all types)
 - Crews & the crew server (fully measured from the crew's whole server log)
