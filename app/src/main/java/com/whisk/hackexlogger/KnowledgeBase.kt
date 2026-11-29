@@ -38,6 +38,28 @@ sealed class KbBlock {
     data class Unknowns(val items: List<Pair<String, String>>) : KbBlock()
 }
 
+/**
+ * How a topic page is laid out: every run of paragraphs and bullet lists between other blocks shares one box, so an
+ * explanation never sits half outside and half inside a box (developer, 2026-11-29). Each other block is its own item.
+ */
+object KbLayout {
+    sealed class Item {
+        data class Single(val block: KbBlock) : Item()
+        data class Prose(val blocks: List<KbBlock>) : Item()
+    }
+
+    private fun isProse(b: KbBlock) = b is KbBlock.Para || b is KbBlock.Bullets
+
+    fun group(blocks: List<KbBlock>): List<Item> {
+        val out = mutableListOf<Item>()
+        var run = mutableListOf<KbBlock>()
+        fun flush() { if (run.isNotEmpty()) { out += Item.Prose(run); run = mutableListOf() } }
+        for (b in blocks) if (isProse(b)) run += b else { flush(); out += Item.Single(b) }
+        flush()
+        return out
+    }
+}
+
 data class KbTopic(
     val id: String,
     val icon: String,

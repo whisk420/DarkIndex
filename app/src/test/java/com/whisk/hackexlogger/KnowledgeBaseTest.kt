@@ -1,6 +1,7 @@
 package com.whisk.hackexlogger
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -184,6 +185,15 @@ class KnowledgeBaseTest {
             assertTrue("${t.id} overview", t.overview.isNotBlank())
             assertTrue("${t.id} has content", t.blocks.isNotEmpty())
             t.related.forEach { assertTrue("${t.id} → $it", it in ids) }
+            // Lightbulbs are single call-outs: a list of advice belongs in a box (developer, 2026-11-29)
+            t.blocks.zipWithNext().forEach { (a, b) -> assertFalse("${t.id}: two tips in a row", a is KbBlock.Tip && b is KbBlock.Tip) }
+            // A heading's section can't consist of tips alone
+            t.blocks.forEachIndexed { i, b ->
+                if (b is KbBlock.Heading) {
+                    val section = t.blocks.drop(i + 1).takeWhile { it !is KbBlock.Heading }
+                    assertFalse("${t.id}: section '${b.text}' is only tips", section.isNotEmpty() && section.all { it is KbBlock.Tip })
+                }
+            }
             for (b in t.blocks) when (b) {
                 is KbBlock.Calc -> { assertTrue("${t.id} calc ${b.calculatorId}", b.calculatorId in calcIds); usedCalcs += b.calculatorId }
                 is KbBlock.Unknowns -> b.items.forEach { assertTrue("${t.id} ${it.first}", Regex("Q-\\d\\d").matches(it.first)) }
