@@ -186,7 +186,7 @@ object GameFormulas {
     }
 
     /**
-     * XP for buying [app] at [level] in the Store, or unlocking a downloaded copy with Keygen (the same XP either way):
+     * XP for buying [app] at [level] in the Store, or unlocking a downloaded copy with Keygen (the same XP either way; a Store-bought Trace 2 gave the same 364 as the formula, Raw Dump #325):
      * 0.2 × base × level^1.25, × 0.85 for defensive apps. The game keeps the fraction (the bar shows it rounded down),
      * so single readings can be 1 off. Fits every 2026-11-27 purchase and unlock (Lv 1–5) and Keygen 26 = 7,045.
      */

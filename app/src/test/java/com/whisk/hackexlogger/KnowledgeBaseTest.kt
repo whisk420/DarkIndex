@@ -125,6 +125,7 @@ class KnowledgeBaseTest {
             Triple("Firewall", 5, 1_017), Triple("Keygen", 7, 1_366), // FW unlock and Keygen purchase, #289–#296
             Triple("Keygen", 9, 1_870), Triple("Keygen", 10, 2_134), Triple("Password Cracker", 8, 2_960), // #303–#313
             Triple("Password Encryptor", 7, 2_129), // Keygen unlock from Lv2 (jump 5), #319–#321
+            Triple("Trace", 2, 364), // the first non-Keygen app bought in the Store, #322–#328
         )
         for ((name, level, xp) in seen) {
             val app = GameFormulas.App.values().first { it.displayName == name }
