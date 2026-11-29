@@ -24,7 +24,8 @@ Each card fills in as you scrape. From the bottom up: a bare IP (seen in a log o
 - **Siphon Alerts**: Warns you when a siphon disappears from your earnings list, usually because the victim ran Antivirus.
 - **Marathon Mode**: A timed stealing run (5, 10 or 20 minutes) that reads your log at the end and ranks every wallet by income.
 - **Knowledge Base**: In-app game reference with formulas, tables and calculators, each fact labelled by where it comes from (measured, calculated, guide…).
-- **Advanced Targeting Mode**: Optional dashboard mode that filters your list to only show targets lacking critical scraping information, paired with a specialized overlay toolbar to cycle through incomplete targets and skip time-consuming bypasses.
+- **Recon**: A Targets view that shows only targets missing critical information, and a Run-tab overlay toolbar that cycles through them and skips time-consuming bypasses.
+- **One place for everything**: a bottom bar with Targets, Run (Marathon, Validate, Recon), Siphons and the Knowledge Base, and a ⚙ Data & Settings page that explains backups, maintenance and debug tools before you use them.
 - **Search & Filtering**: Filter by IP, username, wallet, clan, hardware or app name, or use shortcuts: `lvl 30` / `lvl 28-32` for player level, `sw 20` for targets with the most apps at exactly Lv20, `spam 17` or `fw 20` for one app's level.
 - **Smart SAF Import & Export**: Instantly export your target database or import target bundles with Android's Storage Access Framework seamlessly linked to your `Downloads/DarkIndex/` folder.
 - **Raw Dump Mode** (debug): Records exactly what each scrape saw and how it was understood, for troubleshooting a screen the app gets wrong.
@@ -78,7 +79,7 @@ Pull requests are welcome.
 1. Fork the repo and create a branch.
 2. Make your change, then run `./gradlew testDebugUnitTest`. All tests must pass.
 3. **Parser changes need a test.** Save the real screen text as a `.txt` file in `app/src/test/resources/fixtures/` and load it with `TestEnv.fixture("name.txt")` (see `RealDataRegressionTest`). Start each test with `TestEnv.freshRepository()` so it runs on an empty, isolated database.
-4. **Getting real screen text:** enable **Settings & Account → Debug → Raw Dump Mode**. Every 📼 scrape is saved under the Raw Dumps icon, with the raw text, what each parser understood, discarded log lines and database changes. Tap a card to copy its JSON for a test fixture, an issue or your PR.
+4. **Getting real screen text:** enable **⚙ Data & Settings → Developer tools → Raw Dump Mode**. Every 📼 scrape is saved in **Open Raw Dumps** on the same box, with the raw text, what each parser understood, discarded log lines and database changes. Tap a card to copy its JSON for a test fixture, an issue or your PR.
 5. Open a PR describing which game screens it affects. GitHub runs the unit tests on every push and PR automatically.
 
 Never commit signing keys (`*.jks`, `keystore.properties`) or database exports (`*.json`). `.gitignore` already excludes them.

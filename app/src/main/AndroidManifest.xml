@@ -29,19 +29,11 @@
         </activity>
 
         <activity
-            android:name=".KnowledgeBaseActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".KnowledgeTopicActivity"
             android:exported="false" />
 
         <activity
-            android:name=".SettingsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".SiphonAlertsActivity"
+            android:name=".DataSettingsActivity"
             android:exported="false" />
 
         <activity
