@@ -820,13 +820,27 @@ object KnowledgeBaseContent {
         listOf(
             h("XP sources"),
             facts(
-                f("Software (Store or Keygen)", "0.2 × base × level^1.25: 0.20 XP per crypto at Lv 1, about 0.17 by Lv 26", MEASURED),
+                f("Software (bought or unlocked)", "0.2 × base × level^1.25, the same whether you buy it or unlock a downloaded copy with Keygen. That's 0.20 XP per crypto of the Store price at Lv 1, about 0.17 by Lv 26", MEASURED),
                 f("Device", "0.25 XP per crypto", MEASURED),
                 f("Network", "0.20 XP per crypto", MEASURED),
                 f("Botnet", "1/6 XP per crypto", MEASURED),
                 f("Missions", "100 / 150 / 200 XP", GUIDE),
                 f("Login streak day 1", "100 XP (200 with a subscription)", GUIDE),
             ),
+            h("Best XP for your crypto"),
+            table(
+                MEASURED, listOf("Spending on", "XP per crypto"),
+                listOf(
+                    listOf("Keygen unlock, small jump", "About 1 (best by far)"),
+                    listOf("Keygen unlock, big jump", "About 0.4"),
+                    listOf("Device upgrade", "0.25"),
+                    listOf("Software or Keygen from the Store", "About 0.2, slowly falling with level"),
+                    listOf("Network upgrade", "0.20"),
+                    listOf("Botnet upgrade", "About 0.17"),
+                ),
+                "An unlock pays the full XP of the level for only its key fee (15–50% of the Store price)."
+            ),
+            tip("Unlock every downloaded copy first, smallest jumps first, then upgrade your device. Keygen is the one purchase that never runs out, so it's where leftover crypto goes, not the best XP per crypto."),
             h("XP to next level"),
             table(
                 MEASURED, listOf("Level", "XP to next"),

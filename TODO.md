@@ -7,6 +7,8 @@ any lasting facts in CLAUDE.md or docs/game.md.
 Rebuilt on 2026-11-22 from the open items recorded in the docs and code (the earlier list was never saved).
 
 ## Open
+- **XP planner calculator (KB, Leveling).** Inputs: current level and XP (default from the profile), crypto to spend. Lists what to buy in order of XP per crypto, using the stored locked unlocks first (smallest jump first), then the next device, then Store software/Keygen, networks, botnets, and says how far it gets you toward the next level.
+  - Plan: keep `OwnAppsParser`'s `lockedLevels`/`lockedPrices` in the profile (today they're parsed and dropped; replaced on every Apps scrape so installs drop out). Add `GameFormulas.xpPerCrypto` helpers from `softwareXp`, `keygenFee`, `DEVICE_PRICES`/`NETWORK_PRICES` and the botnet tiers; a `KbCalculators.XP_PLAN` spec; a real-data test from the R4 readings (Raw Dumps #289–#328).
 
 ## Done
 - 2026-11-28: MainActivity 706 → 414 lines (`DashboardDataActions`, `PermissionOnboarding`) and OverlayService 627 → 373 (`QueueToolbars`); no behaviour change except the Recon toolbar now closes with the service.
