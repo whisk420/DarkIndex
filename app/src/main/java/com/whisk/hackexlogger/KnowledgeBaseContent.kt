@@ -86,7 +86,7 @@ object KnowledgeBaseContent {
             p("How much you clean depends on the target:"),
             bullets(
                 null,
-                "Junk target: wipe the entire log. There's nothing on it worth keeping, and wiping it all is faster than picking through it.",
+                "Only a totally wrecked target, whose log is nothing but page after page of being hacked: wipe the entire log. It's faster than picking through it. Don't do it to anyone else: a fully wiped log tells the owner straight away that they were hacked.",
                 "Clearly active player, whose log shows their own activity rather than page after page of being hacked: do a targeted clean. Delete your lines and the blank space they leave behind, so the log looks untouched and pristine.",
             ),
             p("Why bother: with a clean log, the victim only finds out they were hacked if you steal from them and they happen to check their wallet history. Nothing else points to your Siphon, so it's likely to stick around. The game only suggests a virus scan on the Apps page once a LOT of viruses are on a device, and a scan takes a long time, so most players run Antivirus only when they think they need it, not every few hours."),
