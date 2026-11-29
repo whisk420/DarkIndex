@@ -123,6 +123,7 @@ class KnowledgeBaseTest {
             Triple("Spam", 5, 2_691), Triple("Bypasser", 5, 1_196), Triple("Siphon", 3, 1_263), Triple("Password Cracker", 5, 1_645), Triple("Antivirus", 5, 1_271), // Keygen unlocks, #174–#189
             Triple("Firewall", 5, 1_017), Triple("Keygen", 7, 1_366), // FW unlock and Keygen purchase, #289–#296
             Triple("Keygen", 9, 1_870), Triple("Keygen", 10, 2_134), Triple("Password Cracker", 8, 2_960), // #303–#313
+            Triple("Password Encryptor", 7, 2_129), // Keygen unlock from Lv2 (jump 5), #319–#321
         )
         for ((name, level, xp) in seen) {
             val app = GameFormulas.App.values().first { it.displayName == name }
