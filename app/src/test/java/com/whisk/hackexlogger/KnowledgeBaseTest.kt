@@ -92,7 +92,7 @@ class KnowledgeBaseTest {
 
     @Test
     fun storePricesMatchEveryRealStorePrice() {
-        // Every real Store price recorded: Raw Dumps #6 and #38 (Lv 19–35) and the R4 reboot run #41–#318 (Lv 1–11)
+        // Every real Store price recorded: Raw Dumps #6 and #38 (Lv 19–35) and the R4 reboot run #41–#339 (Lv 1–11)
         val real = listOf(
             "Keygen" to listOf(1 to 600, 2 to 1_478, 3 to 2_503, 4 to 3_638, 5 to 4_862, 6 to 6_163, 7 to 7_530, 8 to 8_958, 9 to 10_440, 10 to 11_972, 11 to 13_551, 21 to 31_408, 25 to 39_398, 35 to 61_016),
             "Bypasser" to listOf(2 to 1_970, 3 to 3_337, 6 to 8_217, 9 to 13_919, 21 to 41_877, 34 to 78_346),
@@ -104,7 +104,7 @@ class KnowledgeBaseTest {
             "Rootkit" to listOf(1 to 1_400, 2 to 3_448, 7 to 17_570),
             "Antivirus" to listOf(1 to 850, 2 to 2_094, 6 to 8_731, 31 to 73_824),
             "Proxy" to listOf(1 to 765, 2 to 1_885, 21 to 40_046, 28 to 58_207),
-            "Trace" to listOf(1 to 765, 2 to 1_885, 30 to 63_669),
+            "Trace" to listOf(1 to 765, 2 to 1_885, 3 to 3_192, 30 to 63_669),
         )
         for ((name, rows) in real) {
             val app = GameFormulas.App.values().first { it.displayName == name }

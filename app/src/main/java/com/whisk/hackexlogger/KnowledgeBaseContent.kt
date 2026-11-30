@@ -183,11 +183,12 @@ object KnowledgeBaseContent {
         listOf(
             h("Tiers"),
             table(
-                GUIDE, listOf("Tier", "Slots", "Cost", "Fee when full"),
+                MEASURED, listOf("Tier", "Slots", "Cost", "Fee when full"),
                 GameFormulas.BOTNET_TIERS.map { t ->
                     listOf(t.name, t.slots.toString(), t.cost?.let { n(it) + (t.levelReq?.let { r -> " (Lv $r)" } ?: "") } ?: "free",
                         String.format(Locale.US, "%.1f%%", GameFormulas.spamFeeRate(t.slots) * 100))
-                }
+                },
+                "Every tier's price and slots seen in the Store; the fee is before the Elite Pass discount."
             ),
             h("The scaling fee"),
             facts(
@@ -824,7 +825,7 @@ object KnowledgeBaseContent {
                 f("Device", "0.25 XP per crypto", MEASURED),
                 f("Network", "0.20 XP per crypto", MEASURED),
                 f("Botnet", "1/6 XP per crypto", MEASURED),
-                f("Missions", "100 / 150 / 200 XP", GUIDE),
+                f("Missions", "100 / 150 / 200 XP", MEASURED),
                 f("Login streak day 1", "100 XP (200 with a subscription)", GUIDE),
             ),
             h("Best XP for your crypto"),
@@ -877,12 +878,13 @@ object KnowledgeBaseContent {
         listOf(
             h("Daily missions"),
             table(
-                GUIDE, listOf("Difficulty", "XP", "Rep", "Crypto / OC"),
+                MEASURED, listOf("Difficulty", "XP", "Rep", "Crypto / OC"),
                 listOf(
                     listOf("Easy", "100", "30", "250 / 3"),
                     listOf("Medium", "150", "55", "500 / 7"),
                     listOf("Hard", "200", "90", "1,000 / 15"),
-                )
+                ),
+                "Every reward seen in game except the Easy upload mission's 3 OC. A claim pays exactly what's shown."
             ),
             bullets(
                 GUIDE,

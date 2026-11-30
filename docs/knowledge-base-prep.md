@@ -34,7 +34,7 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 - Keygen & Store prices: the exact price formula, key fees and XP are all measured (2026-11-27)
 
 **Partly done**
-- Botnet & Spam fees: fee, Elite −50% and the Node–Hive prices measured; crew-server RAM slots confirmed; only the Nexus price is still guide
+- Botnet & Spam fees: fee, Elite −50% and every tier price (Node–Nexus) measured; crew-server RAM slots confirmed
 - Uploads & downloads: upload times measured; first download times (Q-03)
 - Bypass & crack: success odds checked against 11 of the game's own on-screen chances (−3 and −4 corrected; −5 assumed by symmetry)
 - Processes: +75% per extra process measured; network and processor pools confirmed
@@ -43,7 +43,7 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 - Scanning: 10 targets by default (12 with our +2 Uplink); Encryptor only shows on an Apex reboot
 - Leveling & XP: software XP formula measured; XP per level Lv 1–8 (Q-13)
 - Reputation & score: score formula measured; rep loss 25 per Lv1 virus seen
-- Missions, streaks & Watch & Earn: Watch & Earn measured
+- Missions, streaks & Watch & Earn: Watch & Earn and mission rewards measured (a claim pays what the card shows)
 - Premium (Credits, OC, passes): Credit packs, OC packs and the Black Market rotation measured
 - Consumables & hardening: Black Market prices match the guide; effects and hardening still guide
 - Reboot Protocol: Ghost perks seen (Proxy +5 for masking, 2× duration; Backdoor still logs your IP)
