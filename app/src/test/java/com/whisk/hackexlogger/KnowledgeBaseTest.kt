@@ -159,9 +159,10 @@ class KnowledgeBaseTest {
     @Test
     fun keygenFeesMatchLockedRowsOnOwnAppsPage() {
         // Raw Dump #33: 9 LOCKED copies at Lv 25–42; Raw Dump #173 (R4 run): 8 at Lv 3–5, jumps of 2 to 4;
-        // Raw Dump #289: 9 at Lv 5–8, jumps 1 to 5, incl. Proxy (+5 Ghost bonus) keyed from its base Lv1 like Trace
+        // Raw Dump #289: 9 at Lv 5–8, jumps 1 to 5, incl. Proxy (+5 Ghost bonus) keyed from its base Lv1 like Trace;
+        // Raw Dump #343: 6 at Lv 2–14, jumps 1 to 13 (Proxy 1 → 14 = 39% of the Store price)
         for ((fixture, rows) in listOf("own_apps_locked_2026-11-24.txt" to 9, "own_apps_locked_r4_2026-11-27.txt" to 8,
-                "own_apps_locked_r4_lv5_2026-11-28.txt" to 9)) {
+                "own_apps_locked_r4_lv5_2026-11-28.txt" to 9, "own_apps_locked_r4_lv16_2026-11-30.txt" to 6)) {
         val apps = OwnAppsParser.parse(TestEnv.fixture(fixture).split("\n"))!!
         assertEquals(fixture, rows, apps.lockedPrices.size)
         for ((name, price) in apps.lockedPrices) {
