@@ -117,7 +117,7 @@ object GameFormulas {
 
     data class BotnetTier(val name: String, val slots: Int, val cost: Int?, val levelReq: Int?)
 
-    /** Guide: botnet tiers, slots, Crypto cost, level requirement. */
+    /** Botnet tiers, slots, Crypto cost, level requirement: every price and slot count seen in the Store (Raw Dumps #41–#339). */
     val BOTNET_TIERS = listOf(
         BotnetTier("Free", 2, null, null),
         BotnetTier("Node", 4, 800, 3),
@@ -160,7 +160,7 @@ object GameFormulas {
 
     /**
      * Store price of [app] at [level]: ceil(base × level^1.3), then for defensive apps × 0.85 rounded up.
-     * Exact on all 52 real Store prices seen (Lv 1–35, every app; Raw Dumps #6, #38, #41–#318), including
+     * Exact on all 53 real Store prices seen (Lv 1–35, every app; Raw Dumps #6, #38, #41–#339), including
      * Encryptor 19 = 42,973. Replaced a cubic fit that was only right between Lv 15 and 25 (Q-09, 2026-11-27).
      */
     fun storePrice(app: App, level: Int): Int? {
@@ -186,7 +186,7 @@ object GameFormulas {
     }
 
     /**
-     * XP for buying [app] at [level] in the Store, or unlocking a downloaded copy with Keygen (the same XP either way):
+     * XP for buying [app] at [level] in the Store, or unlocking a downloaded copy with Keygen (the same XP either way; a Store-bought Trace 2 gave the same 364 as the formula, Raw Dump #325):
      * 0.2 × base × level^1.25, × 0.85 for defensive apps. The game keeps the fraction (the bar shows it rounded down),
      * so single readings can be 1 off. Fits every 2026-11-27 purchase and unlock (Lv 1–5) and Keygen 26 = 7,045.
      */

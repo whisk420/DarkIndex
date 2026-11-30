@@ -3,61 +3,64 @@ package com.whisk.hackexlogger
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 
-class SiphonAlertsActivity : AppCompatActivity() {
-
-    private lateinit var adapter: SiphonAlertAdapter
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_siphon_alerts)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+/**
+ * The Siphons tab (2026-11-29 layout; was SiphonAlertsActivity): how many siphons the tracker knows, then the alerts.
+ * "Re-installed" clears an alert; "IP not found" clears it and deletes the target. [onChanged] refreshes the tab badge.
+ */
+class SiphonsPane(
+    private val activity: AppCompatActivity,
+    private val header: LinearLayout,
+    recycler: RecyclerView,
+    private val onChanged: () -> Unit
+) {
+    private val adapter = SiphonAlertAdapter(
+        onReinstalled = { ip ->
+            DatabaseManager.removeSiphonAlert(ip)
+            render()
+            Toast.makeText(activity, "Alert cleared", Toast.LENGTH_SHORT).show()
+        },
+        onNotFound = { ip ->
+            DatabaseManager.removeSiphonAlert(ip)
+            DatabaseManager.deleteTarget(ip)
+            render()
+            Toast.makeText(activity, "Target removed from DB", Toast.LENGTH_SHORT).show()
         }
+    )
 
-        findViewById<ImageButton>(R.id.backBtn).setOnClickListener {
-            finish()
-        }
-
-        adapter = SiphonAlertAdapter(
-            onReinstalled = { ip ->
-                DatabaseManager.removeSiphonAlert(ip)
-                refreshList()
-                Toast.makeText(this, "Alert cleared", Toast.LENGTH_SHORT).show()
-            },
-            onNotFound = { ip ->
-                DatabaseManager.removeSiphonAlert(ip)
-                DatabaseManager.deleteTarget(ip)
-                refreshList()
-                Toast.makeText(this, "Target removed from DB", Toast.LENGTH_SHORT).show()
-            }
-        )
-
-        findViewById<RecyclerView>(R.id.alertsRecycler).adapter = adapter
-        refreshList()
+    init {
+        recycler.adapter = adapter
     }
 
-    private fun refreshList() {
+    fun alertCount(): Int = DatabaseManager.getSiphonAlerts().size
+
+    fun render() {
         val alerts = DatabaseManager.getSiphonAlerts().sorted()
+        val known = SiphonTracker.getKnownSiphons()
+        header.removeAllViews()
+        header.addView(UiCards.stats(activity, listOf(
+            "${known.size} siphons known",
+            "${known.values.sum()} siphoned in total"
+        )))
+        header.addView(UiCards.label(activity, if (alerts.isEmpty()) "No alerts" else "Alerts · ${alerts.size}"))
+        if (alerts.isEmpty()) {
+            header.addView(UiCards.card(activity, false, false,
+                UiCards.body(activity, "You'll get an alert here when a known siphon disappears after a full scroll of SIPHON EARNINGS, or its total drops because it was re-installed.")
+            ))
+        }
         adapter.submitList(alerts)
+        onChanged()
     }
 }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_targets" android:icon="@drawable/ic_tab_targets" android:title="Targets" />
+    <item android:id="@+id/tab_run" android:icon="@drawable/ic_tab_run" android:title="Run" />
+    <item android:id="@+id/tab_siphons" android:icon="@drawable/ic_tab_siphons" android:title="Siphons" />
+    <item android:id="@+id/tab_kb" android:icon="@drawable/ic_tab_kb" android:title="KB" />
+</menu>

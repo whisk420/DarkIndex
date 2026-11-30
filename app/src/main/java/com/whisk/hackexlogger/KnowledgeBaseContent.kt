@@ -183,11 +183,12 @@ object KnowledgeBaseContent {
         listOf(
             h("Tiers"),
             table(
-                GUIDE, listOf("Tier", "Slots", "Cost", "Fee when full"),
+                MEASURED, listOf("Tier", "Slots", "Cost", "Fee when full"),
                 GameFormulas.BOTNET_TIERS.map { t ->
                     listOf(t.name, t.slots.toString(), t.cost?.let { n(it) + (t.levelReq?.let { r -> " (Lv $r)" } ?: "") } ?: "free",
                         String.format(Locale.US, "%.1f%%", GameFormulas.spamFeeRate(t.slots) * 100))
-                }
+                },
+                "Every tier's price and slots seen in the Store; the fee is before the Elite Pass discount."
             ),
             h("The scaling fee"),
             facts(
@@ -820,13 +821,27 @@ object KnowledgeBaseContent {
         listOf(
             h("XP sources"),
             facts(
-                f("Software (Store or Keygen)", "0.2 × base × level^1.25: 0.20 XP per crypto at Lv 1, about 0.17 by Lv 26", MEASURED),
+                f("Software (bought or unlocked)", "0.2 × base × level^1.25, the same whether you buy it or unlock a downloaded copy with Keygen. That's 0.20 XP per crypto of the Store price at Lv 1, about 0.17 by Lv 26", MEASURED),
                 f("Device", "0.25 XP per crypto", MEASURED),
                 f("Network", "0.20 XP per crypto", MEASURED),
                 f("Botnet", "1/6 XP per crypto", MEASURED),
-                f("Missions", "100 / 150 / 200 XP", GUIDE),
+                f("Missions", "100 / 150 / 200 XP", MEASURED),
                 f("Login streak day 1", "100 XP (200 with a subscription)", GUIDE),
             ),
+            h("Best XP for your crypto"),
+            table(
+                MEASURED, listOf("Spending on", "XP per crypto"),
+                listOf(
+                    listOf("Keygen unlock, small jump", "About 1 (best by far)"),
+                    listOf("Keygen unlock, big jump", "About 0.4"),
+                    listOf("Device upgrade", "0.25"),
+                    listOf("Software or Keygen from the Store", "About 0.2, slowly falling with level"),
+                    listOf("Network upgrade", "0.20"),
+                    listOf("Botnet upgrade", "About 0.17"),
+                ),
+                "An unlock pays the full XP of the level for only its key fee (15–50% of the Store price)."
+            ),
+            tip("Unlock every downloaded copy first, smallest jumps first, then upgrade your device. Keygen is the one purchase that never runs out, so it's where leftover crypto goes, not the best XP per crypto."),
             h("XP to next level"),
             table(
                 MEASURED, listOf("Level", "XP to next"),
@@ -863,12 +878,13 @@ object KnowledgeBaseContent {
         listOf(
             h("Daily missions"),
             table(
-                GUIDE, listOf("Difficulty", "XP", "Rep", "Crypto / OC"),
+                MEASURED, listOf("Difficulty", "XP", "Rep", "Crypto / OC"),
                 listOf(
                     listOf("Easy", "100", "30", "250 / 3"),
                     listOf("Medium", "150", "55", "500 / 7"),
                     listOf("Hard", "200", "90", "1,000 / 15"),
-                )
+                ),
+                "Every reward seen in game except the Easy upload mission's 3 OC. A claim pays exactly what's shown."
             ),
             bullets(
                 GUIDE,
@@ -1095,15 +1111,15 @@ object KnowledgeBaseContent {
             h("Good Spam & Recon"),
             bullets(
                 CONFIRMED,
-                "Good Spam ranks targets where your best Spam hits 100/hr first, then the rest by income; within that, the fastest upload (weakest device, lowest Spam level needed), then the lowest Firewall. Your own level plays no part.",
-                "Recon walks you through targets that are missing a wallet or core software.",
-                "Validate re-checks the oldest targets first.",
+                "Spam Priority (a view on the Targets tab) ranks targets where your best Spam hits 100/hr first, then the rest by income; within that, the fastest upload (weakest device, lowest Spam level needed), then the lowest Firewall. Your own level plays no part.",
+                "Recon (Run tab) walks you through targets that are missing a wallet or core software.",
+                "Validate (Run tab) re-checks the oldest targets first.",
             ),
             h("Siphon Alerts & Raw Dumps"),
             bullets(
                 CONFIRMED,
-                "Scroll your whole SIPHON EARNINGS page: any known siphon that's gone triggers an alert.",
-                "Raw Dump Mode (Settings → Debug) records each scrape for troubleshooting; tap a dump to copy it.",
+                "Scroll your whole SIPHON EARNINGS page: any known siphon that's gone triggers an alert on the Siphons tab.",
+                "Raw Dump Mode (⚙ Data & Settings → Developer tools) records each scrape for troubleshooting; tap a dump to copy it.",
             ),
             p("Backups: every save also writes Downloads/DarkIndex/darkindex_database.json.", CONFIRMED),
         ),

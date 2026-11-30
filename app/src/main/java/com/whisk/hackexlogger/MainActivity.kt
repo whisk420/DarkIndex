@@ -9,6 +9,7 @@ import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -16,20 +17,26 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-import com.google.android.material.switchmaterial.SwitchMaterial
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** The Targets tab's views, one chip each (they replaced the Recon and Spam Priority switches, 2026-11-29). */
+enum class TargetView(val label: String, val hint: String, val usesFirewallSlider: Boolean) {
+    ALL("All", "Every target. Search by IP, name or clan, lvl 30, fw 20, sw 20.", false),
+    SPAM("Spam Priority", "Best Spam income for your level first, then the fastest upload. Only targets your Bypasser can open (FW ≤ the slider).", true),
+    RECON("Recon", "Targets still missing a wallet or key software. Start the Recon run from the Run tab.", false);
+}
+
 /**
- * Main Activity dashboard for HackExLogger.
- *
- * The target list: search, Spam Priority and Recon switches, the firewall slider, and the per-card edit/delete.
- * The ⋮ menu (export, import, maintenance, wipe) is in [DashboardDataActions]; the permission walkthrough is in
- * [PermissionOnboarding].
+ * The dashboard (2026-11-29 layout, developer-approved mockup): a header with ⚙ (Data & Settings) and four tabs in
+ * the bottom bar.
+ * - Targets: search, the view chips ([TargetView]), the Max FW slider, the list and the per-card edit/delete.
+ * - Run: [RunPane] (Marathon, Validate, Recon). Siphons: [SiphonsPane]. KB: [KbIndexPane].
+ * The permission walkthrough is in [PermissionOnboarding].
  */
 class MainActivity : AppCompatActivity() {
 
@@ -38,12 +45,15 @@ class MainActivity : AppCompatActivity() {
     private var currentSearchQuery = ""
     private var isFullVisible = true
     private var isPartialVisible = false
-    private var isGoodSpamEnabled = false
-    private var isReconModeEnabled = false
+    private var targetView = TargetView.ALL
+    private val isGoodSpamEnabled get() = targetView == TargetView.SPAM
+    private val isReconModeEnabled get() = targetView == TargetView.RECON
     private var maxFirewallLevel = 20
     private var searchJob: Job? = null
-    private val dataActions = DashboardDataActions(this) { refreshData() }
     private val permissions = PermissionOnboarding(this)
+    private lateinit var runPane: RunPane
+    private lateinit var siphonsPane: SiphonsPane
+    private var currentTab = R.id.tab_targets
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         // Initialize local database storage
         DatabaseManager.init(this)
         setupUI()
+        currentTab = savedInstanceState?.getInt(STATE_TAB, R.id.tab_targets) ?: R.id.tab_targets
         
         // Observe database updates reactively using StateFlow
         lifecycleScope.launch {
@@ -85,21 +96,11 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         
-        val prefs = getSharedPreferences("HackExSettings", MODE_PRIVATE)
-        isReconModeEnabled = prefs.getBoolean("pref_advanced_targeting", false)
-        val validateBtn = findViewById<ExtendedFloatingActionButton>(R.id.validateBtn)
-        validateBtn.text = if (isReconModeEnabled) "RECON" else "VALIDATE"
-        validateBtn.backgroundTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(if (isReconModeEnabled) "#f59e0b" else "#16a34a"))
-        validateBtn.setIconResource(if (isReconModeEnabled) android.R.drawable.ic_menu_search else android.R.drawable.ic_menu_crop)
-
-        // Raw Dump Mode (debug): swap the Siphon Alerts icon for the Raw Dumps icon
-        val rawDumpMode = RawDumpSettings.isEnabled(this)
-        findViewById<ImageButton>(R.id.siphonAlertsBtn).visibility = if (rawDumpMode) View.GONE else View.VISIBLE
-        findViewById<ImageButton>(R.id.rawDumpsBtn).visibility = if (rawDumpMode) View.VISIBLE else View.GONE
-
         updateSearchAvailability()
         updateLevelBanner()
         refreshData()
+        siphonsPane.render()
+        showTab(currentTab)
         if (permissions.hasAll()) {
             startService(Intent(this, OverlayService::class.java))
         } else if (permissions.expectingResult) {
@@ -112,101 +113,24 @@ class MainActivity : AppCompatActivity() {
         targetAdapter = TargetAdapter(this::onEditTarget, this::onDeleteTarget, this::onToggleFull, this::onTogglePartial)
         findViewById<RecyclerView>(R.id.targetsRecycler).adapter = targetAdapter
 
-        val validateBtn = findViewById<ExtendedFloatingActionButton>(R.id.validateBtn)
+        runPane = RunPane(this, findViewById(R.id.runContainer), permissions)
+        siphonsPane = SiphonsPane(this, findViewById(R.id.siphonsHeader), findViewById(R.id.alertsRecycler)) { updateSiphonBadge() }
+        KbIndexPane(this, findViewById(R.id.paneKb))
 
-        // Validation / Recon mode toggle button
-        validateBtn.setOnClickListener {
-            if (permissions.hasAll()) {
-                val intent = Intent(this, OverlayService::class.java).apply {
-                    action = if (isReconModeEnabled) OverlayService.ACTION_TOGGLE_ADVANCED_TARGETING else OverlayService.ACTION_TOGGLE_VALIDATION
-                }
-                startService(intent)
-            } else {
-                permissions.showDialog(force = true)
-            }
+        findViewById<ImageButton>(R.id.settingsBtn).setOnClickListener {
+            startActivity(Intent(this, DataSettingsActivity::class.java))
         }
 
-        // Marathon Mode: guided timed steal run → income ranking (MarathonOverlay)
-        findViewById<ExtendedFloatingActionButton>(R.id.marathonBtn).setOnClickListener {
-            if (!(permissions.hasAll())) {
-                permissions.showDialog(force = true)
-                return@setOnClickListener
-            }
-            if (Marathon.isActive) {
-                AlertDialog.Builder(this)
-                    .setTitle("Marathon running")
-                    .setMessage("Run ${Marathon.runNumber} is in progress. Use the 🏃 bar over the game, or end the marathon here.")
-                    .setPositiveButton("Keep going", null)
-                    .setNegativeButton("End marathon") { _, _ -> Marathon.end() }
-                    .show()
-                return@setOnClickListener
-            }
-            val options = Marathon.DURATIONS_MINUTES
-            AlertDialog.Builder(this)
-                .setTitle("Marathon: how long is the timed run?")
-                .setItems(options.map { "$it minutes" }.toTypedArray()) { _, which ->
-                    startService(Intent(this, OverlayService::class.java).apply {
-                        action = OverlayService.ACTION_START_MARATHON
-                        putExtra(OverlayService.EXTRA_MARATHON_MINUTES, options[which])
-                    })
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
-        }
+        val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        nav.setOnItemSelectedListener { item -> showTab(item.itemId, syncNav = false); true }
+        nav.setOnItemReselectedListener { }
 
-        // Knowledge Base
-        findViewById<ImageButton>(R.id.knowledgeBaseBtn).setOnClickListener {
-            startActivity(Intent(this, KnowledgeBaseActivity::class.java))
-        }
-
-        // Siphon Alerts menu
-        findViewById<ImageButton>(R.id.siphonAlertsBtn).setOnClickListener {
-            val intent = Intent(this, SiphonAlertsActivity::class.java)
-            startActivity(intent)
-        }
-
-        // Raw Dumps (debug) — only visible while Raw Dump Mode is on
-        findViewById<ImageButton>(R.id.rawDumpsBtn).setOnClickListener {
-            startActivity(Intent(this, RawDumpsActivity::class.java))
-        }
-
-        // ⋮ menu: Settings, Export, Import, Maintenance, Wipe, Reset Siphon Tracker
-        findViewById<ImageButton>(R.id.settingsBtn).setOnClickListener { view -> dataActions.showMenu(view) }
-
-        // Recon Mode Setup
-        val reconModeCheckBox = findViewById<SwitchMaterial>(R.id.reconModeCheckBox)
-        reconModeCheckBox.isChecked = isReconModeEnabled
-        reconModeCheckBox.setOnCheckedChangeListener { _, isChecked ->
-            isReconModeEnabled = isChecked
-            getSharedPreferences("HackExSettings", MODE_PRIVATE).edit().putBoolean("pref_advanced_targeting", isChecked).apply()
-            val validateBtn = findViewById<ExtendedFloatingActionButton>(R.id.validateBtn)
-            validateBtn.text = if (isChecked) "RECON" else "VALIDATE"
-            validateBtn.backgroundTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(if (isChecked) "#f59e0b" else "#16a34a"))
-            validateBtn.setIconResource(if (isChecked) android.R.drawable.ic_menu_search else android.R.drawable.ic_menu_crop)
-            forceFastSwap = true
-            updateSearchAvailability()
-            refreshData()
-        }
-
-        // Spam Priority Filter Setup
-        val goodSpamCheckBox = findViewById<SwitchMaterial>(R.id.goodSpamCheckBox)
-        val firewallSliderLayout = findViewById<View>(R.id.firewallSliderLayout)
-
-        goodSpamCheckBox.setOnCheckedChangeListener { _, isChecked ->
-            isGoodSpamEnabled = isChecked
-            forceFastSwap = true
-            firewallSliderLayout.visibility = if (isChecked) View.VISIBLE else View.GONE
-            if (isChecked) {
-                val playerBypasser = PlayerProfileRepository.getEffectiveBypasserLevel()
-                maxFirewallLevel = playerBypasser
-                val maxFirewallSeekBar = findViewById<SeekBar>(R.id.maxFirewallSeekBar)
-                val maxFirewallValue = findViewById<TextView>(R.id.maxFirewallValue)
-                maxFirewallSeekBar.progress = playerBypasser.coerceIn(0, 31)
-                maxFirewallValue.text = if (playerBypasser >= 31) "Uncapped" else playerBypasser.toString()
-            }
-            updateSearchAvailability()
-            refreshData()
-        }
+        // View chips. The old Recon switch's pref is read once so a Recon user lands on Recon.
+        val prefs = getSharedPreferences("HackExSettings", MODE_PRIVATE)
+        targetView = prefs.getString(PREF_TARGET_VIEW, null)?.let { saved -> TargetView.values().firstOrNull { it.name == saved } }
+            ?: if (prefs.getBoolean("pref_advanced_targeting", false)) TargetView.RECON else TargetView.ALL
+        renderViewChips()
+        applyTargetView(fromUser = false)
 
         val maxFirewallSeekBar = findViewById<SeekBar>(R.id.maxFirewallSeekBar)
         val maxFirewallValue = findViewById<TextView>(R.id.maxFirewallValue)
@@ -246,6 +170,94 @@ class MainActivity : AppCompatActivity() {
 
     private var forceFastSwap = false
 
+    private fun renderViewChips() {
+        val row = findViewById<LinearLayout>(R.id.viewChips)
+        row.removeAllViews()
+        val dp = { v: Int -> KbViews.dp(this, v) }
+        for (v in TargetView.values()) {
+            val selected = v == targetView
+            row.addView(TextView(this).apply {
+                text = v.label
+                textSize = 13f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                gravity = android.view.Gravity.CENTER
+                minHeight = dp(40)
+                setPadding(dp(16), 0, dp(16), 0)
+                setTextColor(android.graphics.Color.parseColor(if (selected) "#04121f" else "#cbd5e1"))
+                background = KbViews.rounded(if (selected) "#0ea5e9" else UiCards.CARD, if (selected) "#0ea5e9" else UiCards.STROKE, dp(20).toFloat())
+                isClickable = true
+                contentDescription = "${v.label} view" + if (selected) ", selected" else ""
+                setOnClickListener {
+                    if (targetView != v) {
+                        targetView = v
+                        getSharedPreferences("HackExSettings", MODE_PRIVATE).edit().putString(PREF_TARGET_VIEW, v.name).apply()
+                        renderViewChips()
+                        applyTargetView(fromUser = true)
+                    }
+                }
+            }, LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
+        }
+    }
+
+    /** Shows the slider and hint for the chosen view (Spam Priority starts the slider at your effective Bypasser). */
+    private fun applyTargetView(fromUser: Boolean) {
+        findViewById<TextView>(R.id.viewHint).text = targetView.hint
+        findViewById<View>(R.id.firewallSliderLayout).visibility = if (targetView.usesFirewallSlider) View.VISIBLE else View.GONE
+        if (targetView.usesFirewallSlider) {
+            val playerBypasser = PlayerProfileRepository.getEffectiveBypasserLevel()
+            maxFirewallLevel = playerBypasser
+            findViewById<SeekBar>(R.id.maxFirewallSeekBar).progress = playerBypasser.coerceIn(0, 31)
+            findViewById<TextView>(R.id.maxFirewallValue).text = if (playerBypasser >= 31) "Uncapped" else playerBypasser.toString()
+        }
+        forceFastSwap = true
+        updateSearchAvailability()
+        if (fromUser) refreshData()
+    }
+
+    /** [syncNav] false when the bar itself asked (setting its selection again would call back into here). */
+    private fun showTab(tabId: Int, syncNav: Boolean = true) {
+        currentTab = tabId
+        findViewById<View>(R.id.paneTargets).visibility = if (tabId == R.id.tab_targets) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.paneRun).visibility = if (tabId == R.id.tab_run) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.paneSiphons).visibility = if (tabId == R.id.tab_siphons) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.paneKb).visibility = if (tabId == R.id.tab_kb) View.VISIBLE else View.GONE
+        val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        if (syncNav && nav.selectedItemId != tabId) nav.selectedItemId = tabId
+        when (tabId) {
+            R.id.tab_run -> runPane.render(currentRecords)
+            R.id.tab_siphons -> siphonsPane.render()
+        }
+        updateHeader()
+    }
+
+    private fun updateHeader() {
+        val (title, subtitle) = when (currentTab) {
+            R.id.tab_run -> "Run" to "Things that run over the game"
+            R.id.tab_siphons -> "Siphons" to "Alerts and tracking"
+            R.id.tab_kb -> "Knowledge Base" to "${KnowledgeBase.topics.size} topics"
+            else -> "Targets" to "${String.format(java.util.Locale.US, "%,d", currentRecords.size)} saved"
+        }
+        findViewById<TextView>(R.id.headerTitle).text = title
+        findViewById<TextView>(R.id.headerSubtitle).text = subtitle
+    }
+
+    private fun updateSiphonBadge() {
+        val count = siphonsPane.alertCount()
+        val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        if (count > 0) nav.getOrCreateBadge(R.id.tab_siphons).apply { number = count; isVisible = true }
+        else nav.removeBadge(R.id.tab_siphons)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_TAB, currentTab)
+    }
+
+    companion object {
+        private const val PREF_TARGET_VIEW = "pref_target_view"
+        private const val STATE_TAB = "tab"
+    }
+
     /** Search doesn't combine with Recon or Spam Priority (they show their own lists), so hide and clear it while either is on. */
     private fun updateSearchAvailability() {
         val searchLayout = findViewById<View>(R.id.searchLayout)
@@ -283,10 +295,7 @@ class MainActivity : AppCompatActivity() {
     private fun refreshData() {
         lifecycleScope.launch(Dispatchers.Default) {
             val allRecords = currentRecords
-            val prefs = getSharedPreferences("HackExSettings", MODE_PRIVATE)
-            val isAdvancedTargetingMode = prefs.getBoolean("pref_advanced_targeting", false)
-            
-            var filtered = if (isAdvancedTargetingMode) {
+            var filtered = if (isReconModeEnabled) {
                 allRecords.filter { it.needsAdvancedTargeting }
             } else {
                 allRecords
@@ -357,7 +366,9 @@ class MainActivity : AppCompatActivity() {
                     if (currentSearchQuery.isNotEmpty()) {
                         emptyText.text = "No targets match your search criteria."
                     } else if (isGoodSpamEnabled) {
-                        emptyText.text = "No targets found matching the Good Spam filter criteria."
+                        emptyText.text = "No targets your Bypasser can open with Max FW at this level."
+                    } else if (isReconModeEnabled) {
+                        emptyText.text = "Nothing left for Recon: every target has a wallet and its key software."
                     } else {
                         emptyText.text = "No targets captured yet.\n\nTap the 📸 overlay to scan your HackEx 2 game screens!"
                     }
@@ -372,6 +383,8 @@ class MainActivity : AppCompatActivity() {
                     forceFastSwap = false
                 }
                 targetAdapter.submitList(items)
+                updateHeader()
+                if (currentTab == R.id.tab_run) runPane.render(allRecords)
             }
         }
     }

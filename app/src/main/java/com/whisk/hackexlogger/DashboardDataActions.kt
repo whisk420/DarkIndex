@@ -5,9 +5,7 @@ import android.net.Uri
 import android.os.Build
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.View
 import android.widget.EditText
-import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -17,11 +15,11 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * The dashboard's ⋮ menu and what it runs: Settings, Export, Import, Database Maintenance, Wipe (typed confirmation)
- * and Reset Siphon Tracker. Moved out of MainActivity (2026-11-28) without changing behaviour.
+ * What the Data & Settings page's buttons run: Export, Import, Database Maintenance and Wipe (typed confirmation).
+ * Moved out of MainActivity (2026-11-28); the ⋮ menu it used to show became [DataSettingsActivity] (2026-11-29).
  *
  * Create it as a property of the activity: the file-picker launchers must be registered before the activity starts.
- * [onDataChanged] redraws the dashboard after an import, wipe or maintenance run.
+ * [onDataChanged] redraws the page after an import, wipe or maintenance run.
  */
 class DashboardDataActions(
     private val activity: AppCompatActivity,
@@ -65,33 +63,6 @@ class DashboardDataActions(
         }
     }
 
-    /** The ⋮ popup menu, anchored on the button that opened it. */
-    fun showMenu(anchor: View) {
-        val popup = PopupMenu(activity, anchor)
-        popup.menu.add(0, 0, 0, "Settings & Account")
-        popup.menu.add(0, 1, 0, "Export Data")
-        popup.menu.add(0, 2, 0, "Import Data")
-        popup.menu.add(0, 3, 0, "Database Maintenance")
-        popup.menu.add(0, 4, 0, "Wipe Database")
-        popup.menu.add(0, 5, 0, "Reset Siphon Tracker")
-        popup.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                0 -> activity.startActivity(Intent(activity, SettingsActivity::class.java))
-                1 -> openExportPicker()
-                2 -> openImportPicker()
-                3 -> runMaintenance()
-                4 -> confirmWipeDatabase()
-                5 -> {
-                    DatabaseManager.clearSiphonTracking()
-                    Toast.makeText(activity, "Siphon tracker reset", Toast.LENGTH_SHORT).show()
-                }
-                else -> return@setOnMenuItemClickListener false
-            }
-            true
-        }
-        popup.show()
-    }
-
     fun openExportPicker() {
         val dateStr = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
@@ -121,7 +92,7 @@ class DashboardDataActions(
         }
     }
 
-    private fun runMaintenance() {
+    fun runMaintenance() {
         val result = DatabaseManager.runDatabaseMaintenance()
         onDataChanged()
         AlertDialog.Builder(activity)
@@ -141,7 +112,7 @@ class DashboardDataActions(
      * Wipe Database is irreversible, so it needs a typed confirmation.
      * The Wipe button stays disabled until the user types WIPE; "Export first" opens the normal export.
      */
-    private fun confirmWipeDatabase() {
+    fun confirmWipeDatabase() {
         val recordCount = DatabaseManager.getAllRecords().size
         val pad = (20 * activity.resources.displayMetrics.density).toInt()
         val input = EditText(activity).apply {
