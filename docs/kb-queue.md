@@ -17,10 +17,6 @@ parser- or screen-text-specific (KB writing rules).
 
 ## A. Our own data the KB doesn't have yet
 
-### Rootkit
-- **KQ-08** · Rootkit · Your crack rows on the Processes page show the Rootkit at work, e.g. "Lv.2 (−1 def)", so you can check the debuff landed. `MEASURED` · Raw Dump #336
-- **KQ-09** · Rootkit · Badge upgrade: "Effect: up to −3" → `MEASURED` (the debuff table is measured at Lv 1, 2, 3, 6); "Who benefits: you and every crewmate" stays `GUIDE` unless you confirm it.
-
 ### Virus rules
 - **KQ-10** · Virus rules · Rep loss: "−25 per Lv 1 virus" seen twice in game (−50 for a Lv 1 Spam + Lv 1 Rootkit, −25 for one Lv 1 Spam). Add as a measured note under the guide table. `MEASURED` · Raw Dumps #81–#105
 - **KQ-11** · Virus rules · The performance penalty hits your **network** speed too, not only your device: downloads and uploads slow as well. `GUIDE` · guide §3
