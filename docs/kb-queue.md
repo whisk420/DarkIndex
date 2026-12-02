@@ -17,8 +17,8 @@ parser- or screen-text-specific (KB writing rules).
 
 ## A. Our own data the KB doesn't have yet
 
-### Getting started
-- **KQ-01** · Getting started · Early, mid and late-game tips in one box: Bypasser and Cracker first, alternating with Firewall; Keygen early; Spam early (2 free slots); stash to cold storage straight away; join a crew. Mid: expand the botnet. Late: Proxy up (Stealth at 20), target higher players, more Siphons (no decay, no slot cap). `GUIDE` (the guide's "device upgrades are the best XP" line is left out: unlocks beat it). · guide §1, §25
+### Siphon strategy
+- **KQ-01** · Siphon (Strategy box) · Siphons never decay and don't use botnet slots (only the 700-deployment total and the 2 virus slots per victim limit them), so every extra Siphon on an active player is income that keeps coming. Before you log off for the night, queue up as many Siphon uploads as you can on active targets: they finish while you sleep and start skimming straight away. No badge (your recommendation; the no-decay and 700 cap facts are already `CONFIRMED` in the KB) · guide §25 + you, 2026-12-02
 
 ### Spam
 - **KQ-02** · Spam · Add the newer in-game readings to "Earnings by level": Lv 1 on victims 3/4/6/12 → 13/14/15/18; Spam Lv 5 on victims 2–28 → 21…36. `MEASURED` · Raw Dumps #83–#148, #200, #254
