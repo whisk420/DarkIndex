@@ -2,8 +2,8 @@
 
 Everything we know that the in-app Knowledge Base doesn't say yet (or says less exactly), gathered on 2026-12-02
 from `docs/game.md`, the Raw Dumps, the developer's answers, and a fresh full read of hackex.net/guide (one page,
-26 sections, all read). Owned by the developer: say "add KQ-12" (or "add 12–18", or "drop 7") and Claude adds it to
-the KB, then deletes the item here. Nothing in this file is in the app yet.
+26 sections, all read). Owned by the developer: any feedback on an item (a comment, "add KQ-12", a reworded version) means add it to the
+KB with that feedback right away, then delete the item here; "drop 7" deletes it. Nothing in this file is in the app yet.
 
 Each item: **where it would go** · what it says · `badge` it would carry · where it comes from.
 Badges: `MEASURED` (real numbers), `CONFIRMED` (you, from play), `CALCULATED` (our formula), `GUIDE` (hackex.net/guide,
@@ -16,9 +16,6 @@ parser- or screen-text-specific (KB writing rules).
 ---
 
 ## A. Our own data the KB doesn't have yet
-
-### Siphon strategy
-- **KQ-01** · Siphon (Strategy box) · Siphons never decay and don't use botnet slots (only the 700-deployment total and the 2 virus slots per victim limit them), so every extra Siphon on an active player is income that keeps coming. Before you log off for the night, queue up as many Siphon uploads as you can on active targets: they finish while you sleep and start skimming straight away. No badge (your recommendation; the no-decay and 700 cap facts are already `CONFIRMED` in the KB) · guide §25 + you, 2026-12-02
 
 ### Spam
 - **KQ-02** · Spam · Add the newer in-game readings to "Earnings by level": Lv 1 on victims 3/4/6/12 → 13/14/15/18; Spam Lv 5 on victims 2–28 → 21…36. `MEASURED` · Raw Dumps #83–#148, #200, #254

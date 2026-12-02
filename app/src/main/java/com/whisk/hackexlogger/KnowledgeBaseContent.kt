@@ -254,6 +254,8 @@ object KnowledgeBaseContent {
                 null,
                 "Quantity is king: siphons on dozens of active, high-level victims compound. A siphon on a whale who hacks a lot earns far more than one on a casual player.",
                 "Siphons stack with Spam on the same victim (2 slots: Spam + Siphon is the income pair).",
+                "Siphons never decay and don't use botnet slots (only the 700 total and your 2 virus slots per victim limit them), so every extra Siphon on an active player is income that keeps coming.",
+                "Before you log off for the night, queue up as many Siphon uploads as you can on active targets: they finish while you sleep and start skimming straight away.",
             ),
             h("Detection"),
             p("After the victim runs AV, a removed siphon disappears from your SIPHON EARNINGS immediately, with all its info: the row and its siphoned total are gone, and the game keeps no history of it. DarkIndex's Siphon Tracker alerts you when a known siphon vanishes after a full scroll.", CONFIRMED),
