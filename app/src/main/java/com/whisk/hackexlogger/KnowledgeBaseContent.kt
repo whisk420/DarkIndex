@@ -29,6 +29,12 @@ object KnowledgeBaseContent {
         KbBlock.Table(header, rows, source, caption)
 
     private fun n(v: Int) = String.format(Locale.US, "%,d", v)
+    /** 858,427 → "860K", 6,127,175 → "6.1M": round numbers for estimates. */
+    private fun roughly(v: Long): String = when {
+        v >= 1_000_000 -> String.format(Locale.US, "%.1fM", v / 1_000_000.0)
+        v >= 10_000 -> "${(v + 5_000) / 10_000 * 10}K"
+        else -> String.format(Locale.US, "%,d", v)
+    }
     /** 45000 → "45K", 1120000 → "1.12M" (exact, trailing zeros dropped). */
     private fun compact(v: Long): String = when {
         v >= 1_000_000 -> java.math.BigDecimal(v).divide(java.math.BigDecimal(1_000_000)).stripTrailingZeros().toPlainString() + "M"
@@ -830,23 +836,45 @@ object KnowledgeBaseContent {
             ),
             h("Best XP for your crypto"),
             table(
-                MEASURED, listOf("Spending on", "XP per crypto"),
-                listOf(
-                    listOf("Keygen unlock, small jump", "About 1 (best by far)"),
-                    listOf("Keygen unlock, big jump", "About 0.4"),
+                CALCULATED, listOf("Spending on", "XP per crypto"),
+                listOf(1, 2, 5, 10, 20).map { j ->
+                    listOf(if (j == 20) "Keygen unlock, 20+ level jump" else "Keygen unlock, $j-level jump",
+                        "About " + String.format(Locale.US, "%.2f", GameFormulas.unlockXpPerCrypto(GameFormulas.App.BYPASSER, 20, j)))
+                } + listOf(
                     listOf("Device upgrade", "0.25"),
                     listOf("Software or Keygen from the Store", "About 0.2, slowly falling with level"),
                     listOf("Network upgrade", "0.20"),
                     listOf("Botnet upgrade", "About 0.17"),
                 ),
-                "An unlock pays the full XP of the level for only its key fee (15–50% of the Store price)."
+                "From the measured prices, key fees and XP. An unlock pays the full XP of the level for only its key fee (15% of the Store price for a 1-level jump, rising to 50%)."
             ),
-            tip("Unlock every downloaded copy first, smallest jumps first, then upgrade your device. Keygen is the one purchase that never runs out, so it's where leftover crypto goes, not the best XP per crypto."),
+            h("The cheapest way to level"),
+            bullets(
+                CALCULATED,
+                "Step one level at a time: unlock each new level of an app as soon as you can download it, instead of waiting for a big jump. Each step pays that level's full XP for the smallest fee.",
+                "Any app works equally well: XP and price grow together, so use whatever your targets have.",
+                "Stepping costs more crypto per software level than one big jump, but gives several times the XP for it. If you want software power rather than XP, jump instead.",
+                "Upgrade your device next. Buy Keygen only when there's nothing left to unlock: it's the one source that never runs out, at about a sixth of the XP per crypto.",
+                "The limits: you need a target one level above you in that app, you can only hold one downloaded copy per app, and every download takes time.",
+            ),
+            h("From level 1 to 50"),
+            facts(
+                f("Total XP", n(GameFormulas.xpFromLevelOne(50).toInt()), CALCULATED),
+                GameFormulas.cheapestXpPlan(GameFormulas.xpFromLevelOne(50)).let { plan ->
+                    f("Cheapest possible", "About ${roughly(plan.crypto)} crypto, unlocking all ten downloadable apps one level at a time up to about Lv ${plan.highestAppLevel}", CALCULATED,
+                        "Spending only, with a copy always there to download. Free XP from missions and streaks lowers it further.")
+                },
+                GameFormulas.keygenOnlyCrypto(GameFormulas.xpFromLevelOne(50)).let { (crypto, level) ->
+                    f("Keygen only", "About ${roughly(crypto)} crypto (Keygen to Lv $level)", CALCULATED)
+                },
+            ),
             h("XP to next level"),
             table(
-                MEASURED, listOf("Level", "XP to next"),
-                GameFormulas.XP_TO_NEXT_KNOWN.entries.map { listOf("Lv ${it.key}", n(it.value)) },
-                "Lv 10, 20 and 30 are from the guide; the rest seen in game. Cumulative (guide): Lv 5 7,752 · Lv 10 30,437 · Lv 20 133,683 · Lv 30 328,940."
+                CALCULATED, listOf("Level", "XP to next", "Total from Lv 1"),
+                ((1..10) + listOf(15, 20, 25, 30, 35, 40, 45, 49)).map { lv ->
+                    listOf("Lv $lv", n(GameFormulas.xpToNext(lv)!!), n(GameFormulas.xpFromLevelOne(lv + 1).toInt()))
+                },
+                "One formula matches every level seen in game and the guide's totals."
             ),
             h("Level-up rewards"),
             facts(
@@ -865,9 +893,6 @@ object KnowledgeBaseContent {
                 "Hack rep falls off when your software outclasses theirs by 6+ levels.",
             ),
             tip("Spend on what you use (Bypasser, Cracker, Spam, Keygen, device). Upgrading unused apps for XP only drags your level ahead of your offence."),
-            unknowns(
-                "Q-13" to "XP to next for every level",
-            ),
         ),
         related = listOf("keygen", "reputation", "scanning")
     )

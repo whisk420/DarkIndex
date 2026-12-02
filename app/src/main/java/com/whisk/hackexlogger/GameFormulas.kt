@@ -323,8 +323,61 @@ object GameFormulas {
         else -> (10 - softwareGap) / 5.0
     }
 
-    /** XP to the next level, known points only (guide + developer). Null = not measured yet (Q-13). */
+    /** XP to the next level as seen in game or in the guide (the data [xpToNext] was fitted to and is tested against). */
     val XP_TO_NEXT_KNOWN = mapOf(1 to 589, 2 to 1_019, 3 to 1_504, 4 to 2_035, 5 to 2_605, 6 to 3_209, 7 to 3_845, 8 to 4_510, 9 to 5_202, 11 to 6_659, 12 to 7_421, 13 to 8_205, 14 to 9_008, 15 to 9_831, 16 to 10_673, 10 to 5_919, 20 to 14_209, 30 to 24_079, 35 to 29_484, 38 to 32_860, 44 to 39_888)
+
+    /**
+     * XP from [level] to the next: ceil(230 × (level + 1)^1.3544). Found 2026-12-02 (Q-13 closed): matches all 21 known
+     * values ([XP_TO_NEXT_KNOWN], Lv 1–16, 20, 30, 35, 38, 44) exactly, and its running totals reproduce the guide's
+     * cumulative figures (Lv 5 7,752, Lv 10 30,437, Lv 20 133,683, Lv 30 328,940).
+     */
+    fun xpToNext(level: Int): Int? = if (level < 1) null else ceil(230.0 * (level + 1).toDouble().pow(1.3544)).toInt()
+
+    /** Total XP to climb from level 1 to [level] (999,910 for Lv 50). */
+    fun xpFromLevelOne(level: Int): Long = (1 until level).sumOf { xpToNext(it)!!.toLong() }
+
+    /** Key fee and XP of one unlock that raises [app] from level − 1 to [level] (a 1-level jump). */
+    private fun oneStepUnlock(app: App, level: Int): Pair<Int, Double> = keygenFee(app, level - 1, level)!! to softwareXp(app, level)
+
+    /** The cheapest way to earn [xp] with spending alone, and the software level it leaves each app at. */
+    data class XpPlan(val crypto: Long, val xp: Long, val highestAppLevel: Int)
+
+    /**
+     * Cheapest crypto for [xp]: unlock every downloadable app one level at a time (each step pays that level's full XP
+     * for a 15% key fee), always taking the step with the best XP per crypto. Assumes a copy one level up is always
+     * there to download; ignores free XP (missions, streaks).
+     */
+    fun cheapestXpPlan(xp: Long): XpPlan {
+        val apps = App.values().filter { it != App.KEYGEN }
+        val next = apps.associateWith { 1 }.toMutableMap()
+        var got = 0.0
+        var crypto = 0L
+        while (got < xp) {
+            val app = apps.maxByOrNull { a -> oneStepUnlock(a, next.getValue(a)).let { (fee, x) -> x / fee } }!!
+            val (fee, x) = oneStepUnlock(app, next.getValue(app))
+            got += x
+            crypto += fee
+            next[app] = next.getValue(app) + 1
+        }
+        return XpPlan(crypto, got.toLong(), next.values.maxOrNull()!! - 1)
+    }
+
+    /** Crypto to earn [xp] by buying Keygen levels only, and the Keygen level that takes. */
+    fun keygenOnlyCrypto(xp: Long): Pair<Long, Int> {
+        var got = 0.0
+        var crypto = 0L
+        var level = 0
+        while (got < xp) {
+            level++
+            got += softwareXp(App.KEYGEN, level)
+            crypto += storePrice(App.KEYGEN, level)!!
+        }
+        return crypto to level
+    }
+
+    /** XP per crypto of a Keygen unlock with a [jump]-level gap, at [level]. */
+    fun unlockXpPerCrypto(app: App, level: Int, jump: Int): Double =
+        softwareXp(app, level) / keygenFee(app, level - jump, level)!!
 
     /** Cold storage cap, known points only (guide). Q-10. */
     val COLD_STORAGE_KNOWN = mapOf(1 to 3_000, 2 to 3_714, 3 to 4_899, 4 to 6_897, 5 to 8_841, 6 to 11_659, 7 to 15_075, 8 to 19_112, 9 to 23_789, 10 to 29_124, 11 to 35_134, 12 to 41_835, 13 to 49_241, 14 to 57_366, 16 to 75_822, 20 to 121_891, 30 to 294_147)

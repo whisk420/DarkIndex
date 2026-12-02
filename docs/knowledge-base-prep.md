@@ -41,7 +41,7 @@ show at the bottom of each topic page with the same numbers as here. Answered qu
 - Antivirus: one scan lists every virus on you, removed or not
 - Wallet, theft & gas: no minimum or maximum per steal; hot wallet pays first; cold cap by level (Q-10)
 - Scanning: 10 targets by default (12 with our +2 Uplink); Encryptor only shows on an Apex reboot
-- Leveling & XP: software XP formula measured; XP per level Lv 1–8 (Q-13)
+- Leveling & XP: software XP formula measured; XP to next level is one formula for every level (Q-13 closed 2026-12-02); cheapest way to level and the Lv 1 → 50 minimum added
 - Reputation & score: score formula measured; rep loss 25 per Lv1 virus seen
 - Missions, streaks & Watch & Earn: Watch & Earn and mission rewards measured (a claim pays what the card shows)
 - Premium (Credits, OC, passes): Credit packs, OC packs and the Black Market rotation measured
@@ -92,7 +92,6 @@ times, prices), so they're worth the most. A 📼 Raw Dump of the screen is alwa
   *To measure:* your level and the levels of everyone in a few scans.
 
 ### Leveling
-- **Q-13 XP needed for every level.** Known at Lv 1–12, 15, 20, 30, 35, 38 and 44. Targets' Home screens show `xp / next` too, so any target fills a level.
   *To measure:* own Home shows `xp / next`; dump it once per level.
 
 ---

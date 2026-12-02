@@ -113,6 +113,12 @@ class KnowledgeBaseTest {
     }
 
     @Test
+    fun xpToNextMatchesEveryKnownLevel() {
+        // Every XP-to-next value seen in game (own Home and targets' Homes) or in the guide
+        for ((level, xp) in GameFormulas.XP_TO_NEXT_KNOWN) assertEquals("Lv $level", xp, GameFormulas.xpToNext(level))
+    }
+
+    @Test
     fun softwareXpMatchesRealPurchasesAndUnlocks() {
         // 2026-11-27 own-Home XP readings around each purchase/unlock (Raw Dumps #43–#120), plus Keygen 26 (older log)
         val seen = listOf(
