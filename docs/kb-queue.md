@@ -17,10 +17,6 @@ parser- or screen-text-specific (KB writing rules).
 
 ## A. Our own data the KB doesn't have yet
 
-### Spam
-- **KQ-04** · Spam · Spam collections land in your **hot wallet** in small automatic batches, where they can be stolen: one theft took 1,861 right after a 1,841 collection. Stash after big collections. `MEASURED` · Raw Dump #297 wallet history
-- **KQ-05** · Spam · Your own Spam Earnings page shows your current fee % and daily fee, already halved if you have the Elite Pass. `MEASURED` · Raw Dumps #91, #94, #254
-
 ### Siphon
 - **KQ-06** · Siphon · Tip: uninstalling an old low Siphon and re-uploading at your current level can double or triple what that victim pays you (2% at Lv 5 vs 5.75% at Lv 20). `GUIDE` (maths `CALCULATED`) · guide §10
 - **KQ-07** · Siphon · Scythe device: siphons drain 2× (move the Scythe note here from Reboot so Siphon players see it). `GUIDE` · guide §26

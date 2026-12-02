@@ -72,7 +72,7 @@ object KnowledgeBaseContent {
                 "2. Bypass the Firewall with your Bypasser (a timed process, or an instant Backdoor).",
                 "3. Crack the Password Encryptor with your Password Cracker (or an instant Exploit Kit). This unlocks the hot wallet.",
                 "4. Pay out: steal hot-wallet Crypto, download software to unlock with Keygen, and/or upload viruses (Spam, Siphon, Rootkit).",
-                "5. Stash: move Crypto from your hot wallet (stealable) to cold storage (safe, capped by level).",
+                "5. Stash: move Crypto from your hot wallet (stealable) to cold storage (safe, capped by level). Do it as often as you can: your Spam collections land in the hot wallet too.",
             ),
             p("A bypass alone already lets you open the device, download software and upload viruses. The crack is only needed for the wallet.", GUIDE),
             h("Recommended routine (the developer's playbook)"),
@@ -199,6 +199,7 @@ object KnowledgeBaseContent {
                 f("When", "Deducted on collection", GUIDE),
                 f("Hacker Pass", "−25% fee", GUIDE),
                 f("Elite Pass", "−50% fee", MEASURED),
+                f("Where to see it", "Your Spam Earnings page shows your current fee and what it costs per day", MEASURED),
             ),
             table(
                 CALCULATED, listOf("Tier", "Gross/hr", "Fee/hr", "Net/hr", "Net/day"),
