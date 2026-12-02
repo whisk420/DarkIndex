@@ -91,9 +91,6 @@ times, prices), so they're worth the most. A 📼 Raw Dump of the screen is alwa
 - **Q-12 Scan level window.** Exactly how far above and below your level a scan reaches.
   *To measure:* your level and the levels of everyone in a few scans.
 
-### Leveling
-  *To measure:* own Home shows `xp / next`; dump it once per level.
-
 ---
 
 ## Things to watch for in the guide

@@ -359,8 +359,8 @@ object KnowledgeBaseContent {
             p("Not published by the guide. Worked out from our own logged attempts; the target cards use it.", MEASURED),
             table(
                 MEASURED, listOf("Your level − theirs", "Success"),
-                listOf(6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4).map { d ->
-                    listOf((if (d > 0) "+$d" else "$d") + (if (d == 6) " or more" else if (d == -4) " or less" else ""), "${GameFormulas.hackSuccessChance(d, 0)}%")
+                listOf(6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5, -6).map { d ->
+                    listOf((if (d > 0) "+$d" else "$d") + (if (d == 6) " or more" else if (d == -6) " or less" else ""), "${GameFormulas.hackSuccessChance(d, 0)}%")
                 }
             ),
             calc(KbCalculators.HACK),
@@ -588,7 +588,7 @@ object KnowledgeBaseContent {
 
     private fun keygen() = KbTopic(
         "keygen", "🔑", "Keygen & software prices",
-        "Download software from victims and unlock it with a Keygen key for 15–50% of the Store price, with full XP. One big jump beats many small ones.",
+        "Download software from victims and unlock it with a Keygen key for 15–50% of the Store price, with full XP. One big jump is the cheapest way to strong software; stepping one level at a time is the cheapest XP.",
         listOf(
             h("How it works"),
             bullets(
@@ -606,7 +606,7 @@ object KnowledgeBaseContent {
                 CALCULATED, listOf("Jump", "Fee"),
                 listOf(1, 2, 3, 5, 8, 10, 15, 20, 25).map { j -> listOf("+$j", String.format(Locale.US, "%.1f%%", GameFormulas.keygenFeeRatio(j)!! * 100)) },
             ),
-            tip("A single big jump is far cheaper than stepping: each step pays 15% of its own level's price. Download the highest copy you can find and key it directly."),
+            tip("For software power, one big jump is far cheaper than stepping: each step pays 15% of its own level's price. For XP it's the other way round: see Leveling."),
             h("Store prices"),
             p("Price = base × level^1.3, rounded up. Defensive apps then cost 85% of that, rounded up again. Exact on every real Store price seen, from Lv 1 to 35.", MEASURED),
             table(
@@ -620,8 +620,9 @@ object KnowledgeBaseContent {
             h("XP"),
             facts(
                 f("Software", "0.2 × base × level^1.25 (× 0.85 defensive), the same for buying and Keygen unlocks", MEASURED, "0.20 XP per crypto at Lv 1, falling slowly: about 0.17 by Lv 26"),
-                f("Device upgrades", "0.25 XP per crypto (best ratio)", MEASURED),
-                f("Older hardware / network", "0.20 XP per crypto", MEASURED),
+                f("Keygen unlocks", "The full XP of the level for only the key fee: about 1.15 XP per crypto for a 1-level jump, 0.35 for a 20+ jump", CALCULATED),
+                f("Device upgrades", "0.25 XP per crypto", MEASURED),
+                f("Network upgrades", "0.20 XP per crypto", MEASURED),
             ),
             tip("Keygen is a fast XP engine for active hackers, but XP raises your level, and over-levelling changes who your scans find. Upgrade what you use."),
         ),
