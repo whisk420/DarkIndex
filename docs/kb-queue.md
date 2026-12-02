@@ -17,11 +17,6 @@ parser- or screen-text-specific (KB writing rules).
 
 ## A. Our own data the KB doesn't have yet
 
-### Uploads & downloads
-- **KQ-12** · Uploads & downloads · First download times: Lv 5 ≈ 5 min 43 s and Lv 4 ≈ 3 min 14 s alone on Ghost Link III (with a +9% crew NIC); each level up costs about level^2.6 at this range. Replaces "formula unknown" with a first reading. `MEASURED` · Q-03, Raw Dumps #166–#171
-- **KQ-13** · Uploads & downloads · Badge upgrade: "Crew-server NIC +3% per level" → `MEASURED` (+9% at L3, +12% at L4 seen on the crew page). · Raw Dumps #25, #298
-- **KQ-14** · Uploads & downloads · Guide's worked example: a 2-minute DSL transfer takes ~1 min 20 s on Cable, 24 s on 5G, ~13 s on Fiber, ~6 s on Quantum Link. `GUIDE` · guide §13
-
 ### Bypass & crack
 - **KQ-15** · Bypass & crack · First bypass durations alone, Bypasser 5 on a Ghost III: FW 3 ≈ 8 min, FW 5 ≈ 24 min, FW 7 ≈ 1 h 36 min, FW 9 ≈ 5 h 16 min, i.e. roughly ×3–4 per 2 levels of their Firewall (with a +9% crew CPU). `MEASURED` · Q-04, Raw Dump #241
 - **KQ-16** · Bypass & crack · First hack rep readings on a Lv 8 target: bypass at +3 = +10 rep, crack at +2 = +25, a steal = 0. `MEASURED` · Q-05, Raw Dumps #244–#258
@@ -102,6 +97,14 @@ parser- or screen-text-specific (KB writing rules).
 ### Premium
 - **KQ-60** · Premium · Full subscription contents: Hacker Pass weekly 2 Backdoor, 1 Exploit Kit, 1 Wallet Shield, 1 System Purge, monthly 1 IP Scrambler; Elite Pass weekly 3 Backdoor, 2 Exploit Kit, 1 Wallet Shield, 1 System Purge, 1 EMP, monthly 2 IP Scramblers; first Scrambler on subscribing; changes apply at renewal. Elite's 1,000 Crypto a day is `MEASURED` (wallet history), the rest `GUIDE` · guide §9, Raw Dump #297
 - **KQ-61** · Premium · Starter Kit contents: 250 Credits, 10,000 Crypto, 200 OC, 3 Backdoors, 2 Exploit Kits, 1 Wallet Shield; once per account; reminder 8 h before it expires. `GUIDE` · guide §8
+
+---
+
+## Parked until there is more data (developer, 2026-12-02)
+
+- **KQ-12** · Uploads & downloads · First download times: Lv 5 ≈ 5 min 43 s and Lv 4 ≈ 3 min 14 s alone on Ghost Link III (with a +9% crew NIC); each level up costs about level^2.6 at this range. Replaces "formula unknown" with a first reading. `MEASURED` · Q-03, Raw Dumps #166–#171
+- **KQ-13** · Uploads & downloads · Badge upgrade: "Crew-server NIC +3% per level" → `MEASURED` (+9% at L3, +12% at L4 seen on the crew page). · Raw Dumps #25, #298
+- **KQ-14** · Uploads & downloads · Guide's worked example: a 2-minute DSL transfer takes ~1 min 20 s on Cable, 24 s on 5G, ~13 s on Fiber, ~6 s on Quantum Link. `GUIDE` · guide §13
 
 ---
 
