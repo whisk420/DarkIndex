@@ -46,6 +46,7 @@ Google Maven and services.gradle.org were reachable on 2026-11-22, so the real G
 | `docs/game.md` | The game: mechanics, measured and verified numbers, formulas, screen text formats, the developer's answers. **Read it before touching parsers or game maths** |
 | `docs/history.md` | Fixed bugs (B1–B17) |
 | `docs/knowledge-base-prep.md` | The developer's Knowledge Base review tracker and open questions (Q-ids) |
+| `docs/kb-queue.md` | Candidate KB additions (KQ-ids), gathered from everything we know + the guide (2026-12-02). The developer approves items one by one ("add KQ-12"); add it to the KB, then delete the item |
 
 Facts about the game go in `docs/game.md`, not here.
 
