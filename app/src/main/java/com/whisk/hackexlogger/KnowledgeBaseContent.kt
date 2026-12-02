@@ -270,8 +270,8 @@ object KnowledgeBaseContent {
                 f("Effect", "Victim's Firewall and Encryptor count as up to 3 levels lower", MEASURED),
                 f("Who benefits", "You and every crewmate", CONFIRMED),
                 f("Checking it", "Your crack rows on the Processes page show the debuff next to their level, e.g. (−1 def)", MEASURED),
-                f("Stacking", "None: only the highest-level rootkit on a victim applies", GUIDE),
-                f("Hardening", "The debuff applies before the Backdoor / Exploit Kit block roll, and can switch hardening off at low levels", GUIDE),
+                f("Stacking", "None: only the highest-level rootkit on a victim applies", CONFIRMED),
+                f("Hardening", "The debuff applies before the Backdoor / Exploit Kit block roll, and can switch hardening off at low levels", CONFIRMED),
             ),
             h("Debuff by level"),
             table(
