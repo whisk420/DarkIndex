@@ -17,10 +17,6 @@ parser- or screen-text-specific (KB writing rules).
 
 ## A. Our own data the KB doesn't have yet
 
-### Siphon
-- **KQ-06** · Siphon · Tip: uninstalling an old low Siphon and re-uploading at your current level can double or triple what that victim pays you (2% at Lv 5 vs 5.75% at Lv 20). `GUIDE` (maths `CALCULATED`) · guide §10
-- **KQ-07** · Siphon · Scythe device: siphons drain 2× (move the Scythe note here from Reboot so Siphon players see it). `GUIDE` · guide §26
-
 ### Rootkit
 - **KQ-08** · Rootkit · Your crack rows on the Processes page show the Rootkit at work, e.g. "Lv.2 (−1 def)", so you can check the debuff landed. `MEASURED` · Raw Dump #336
 - **KQ-09** · Rootkit · Badge upgrade: "Effect: up to −3" → `MEASURED` (the debuff table is measured at Lv 1, 2, 3, 6); "Who benefits: you and every crewmate" stays `GUIDE` unless you confirm it.

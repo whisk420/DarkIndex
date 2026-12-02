@@ -230,6 +230,7 @@ object KnowledgeBaseContent {
                 f("Decay", "None", CONFIRMED),
                 f("Deployment cap", "700 siphons in total (each also takes one of your 2 virus slots on that victim)", CONFIRMED),
                 f("Wallet Shield", "Doesn't stop siphons: they keep skimming while it's up", GUIDE),
+                f("Scythe device", "Your siphons drain 2×", GUIDE),
             ),
             table(
                 MEASURED, listOf("Siphon Lv", "Skim %"),
@@ -253,6 +254,7 @@ object KnowledgeBaseContent {
                 "Siphons stack with Spam on the same victim (2 slots: Spam + Siphon is the income pair).",
                 "Siphons never decay and don't use botnet slots (only the 700 total and your 2 virus slots per victim limit them), so every extra Siphon on an active player is income that keeps coming.",
                 "Before you log off for the night, queue up as many Siphon uploads as you can on active targets: they finish while you sleep and start skimming straight away.",
+                "Swap old low Siphons on your best victims: uninstall from their device and re-upload at your current level in the same visit (as for Spam). Going from Lv 5 (2%) to Lv 20 (5.75%) nearly triples what that victim pays you.",
             ),
             h("Detection"),
             p("After the victim runs AV, a removed siphon disappears from your SIPHON EARNINGS immediately, with all its info: the row and its siphoned total are gone, and the game keeps no history of it. DarkIndex's Siphon Tracker alerts you when a known siphon vanishes after a full scroll.", CONFIRMED),
