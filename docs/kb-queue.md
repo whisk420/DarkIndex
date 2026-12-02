@@ -17,10 +17,6 @@ parser- or screen-text-specific (KB writing rules).
 
 ## A. Our own data the KB doesn't have yet
 
-### Virus rules
-- **KQ-10** · Virus rules · Rep loss: "−25 per Lv 1 virus" seen twice in game (−50 for a Lv 1 Spam + Lv 1 Rootkit, −25 for one Lv 1 Spam). Add as a measured note under the guide table. `MEASURED` · Raw Dumps #81–#105
-- **KQ-11** · Virus rules · The performance penalty hits your **network** speed too, not only your device: downloads and uploads slow as well. `GUIDE` · guide §3
-
 ### Uploads & downloads
 - **KQ-12** · Uploads & downloads · First download times: Lv 5 ≈ 5 min 43 s and Lv 4 ≈ 3 min 14 s alone on Ghost Link III (with a +9% crew NIC); each level up costs about level^2.6 at this range. Replaces "formula unknown" with a first reading. `MEASURED` · Q-03, Raw Dumps #166–#171
 - **KQ-13** · Uploads & downloads · Badge upgrade: "Crew-server NIC +3% per level" → `MEASURED` (+9% at L3, +12% at L4 seen on the crew page). · Raw Dumps #25, #298

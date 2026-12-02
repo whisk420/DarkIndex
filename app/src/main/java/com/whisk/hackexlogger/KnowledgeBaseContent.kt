@@ -306,6 +306,7 @@ object KnowledgeBaseContent {
                 listOf(1, 5, 10, 15, 20, 25).map { listOf("Lv $it", "−${GameFormulas.repLossFromVirus(it)}") },
                 "−min(500, 25 × level) when it lands"
             ),
+            p("Seen in game: a Lv 1 virus costs its victim exactly 25 rep.", MEASURED),
             bullets(
                 GUIDE,
                 "Daily loss cap: 500 rep. Floor: never below 50% of the victim's peak rep.",
@@ -313,7 +314,7 @@ object KnowledgeBaseContent {
                 "Self-recall (you uninstall) restores 100% to the victim.",
             ),
             h("Performance penalty"),
-            p("Each active virus on a device cuts that device's performance by 1%, capped at 40% (60% speed). It slows bypasses, cracks, downloads, uploads and its own AV scans.", GUIDE),
+            p("Each active virus on a device cuts both its device and its network performance by 1%, capped at 40% (60% speed). It slows bypasses, cracks, downloads, uploads and its own AV scans.", GUIDE),
             warn("The only way to detect viruses on yourself is an Antivirus scan. It lists every virus it removed and every one it didn't, so after one scan you know exactly what's on you."),
         ),
         related = listOf("spam", "siphon", "rootkit", "antivirus")
