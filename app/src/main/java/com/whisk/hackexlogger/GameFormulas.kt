@@ -362,6 +362,51 @@ object GameFormulas {
         return XpPlan(crypto, got.toLong(), next.values.maxOrNull()!! - 1)
     }
 
+    /** Crypto and XP of buying every device up to [deviceLevel] and every network up to [networkLevel] (1 = the free one). */
+    fun hardwareSpend(deviceLevel: Int, networkLevel: Int): Pair<Long, Double> {
+        val dev = DEVICE_PRICES.take(deviceLevel).sum().toLong()
+        val net = NETWORK_PRICES.take(networkLevel).sum().toLong()
+        return (dev + net) to (dev * 0.25 + net * 0.20)
+    }
+
+    /** Unlock route with hardware: buy the hardware (its XP counts), then [cheapestXpPlan] for the rest. */
+    fun unlockRouteCrypto(xp: Long, deviceLevel: Int, networkLevel: Int): Long {
+        val (hwCrypto, hwXp) = hardwareSpend(deviceLevel, networkLevel)
+        return hwCrypto + cheapestXpPlan((xp - hwXp).toLong().coerceAtLeast(0)).crypto
+    }
+
+    /**
+     * Store-only route (no downloads): always buy whatever gives the most XP per crypto next: the next level of any of
+     * the 11 apps (Keygen included; Firewall, Bypasser, Cracker and Encryptor start installed at Lv 1), and, with
+     * [withHardware], the next device (0.25 XP per crypto), network (0.20) or botnet (1/6).
+     */
+    fun storeOnlyCrypto(xp: Long, withHardware: Boolean): Long {
+        val starting = setOf(App.FIREWALL, App.BYPASSER, App.PASSWORD_CRACKER, App.PASSWORD_ENCRYPTOR)
+        val next = App.values().associateWith { if (it in starting) 2 else 1 }.toMutableMap()
+        val hardware = if (withHardware) mutableListOf(
+            0.25 to DEVICE_PRICES.drop(1).toMutableList(),
+            0.20 to NETWORK_PRICES.drop(1).toMutableList(),
+            (1.0 / 6) to BOTNET_TIERS.mapNotNull { it.cost }.toMutableList()
+        ) else mutableListOf()
+        var got = 0.0
+        var crypto = 0L
+        while (got < xp) {
+            val app = App.values().maxByOrNull { softwareXp(it, next.getValue(it)) / storePrice(it, next.getValue(it))!! }!!
+            val appRate = softwareXp(app, next.getValue(app)) / storePrice(app, next.getValue(app))!!
+            val hw = hardware.filter { it.second.isNotEmpty() }.maxByOrNull { it.first }
+            if (hw != null && hw.first > appRate) {
+                val price = hw.second.removeAt(0)
+                got += price * hw.first
+                crypto += price
+            } else {
+                got += softwareXp(app, next.getValue(app))
+                crypto += storePrice(app, next.getValue(app))!!
+                next[app] = next.getValue(app) + 1
+            }
+        }
+        return crypto
+    }
+
     /** Crypto to earn [xp] by buying Keygen levels only, and the Keygen level that takes. */
     fun keygenOnlyCrypto(xp: Long): Pair<Long, Int> {
         var got = 0.0

@@ -858,16 +858,21 @@ object KnowledgeBaseContent {
                 "The limits: you need a target one level above you in that app, you can only hold one downloaded copy per app, and every download takes time.",
             ),
             h("From level 1 to 50"),
-            facts(
-                f("Total XP", n(GameFormulas.xpFromLevelOne(50).toInt()), CALCULATED),
-                GameFormulas.cheapestXpPlan(GameFormulas.xpFromLevelOne(50)).let { plan ->
-                    f("Cheapest possible", "About ${roughly(plan.crypto)} crypto, unlocking all ten downloadable apps one level at a time up to about Lv ${plan.highestAppLevel}", CALCULATED,
-                        "Spending only, with a copy always there to download. Free XP from missions and streaks lowers it further.")
-                },
-                GameFormulas.keygenOnlyCrypto(GameFormulas.xpFromLevelOne(50)).let { (crypto, level) ->
-                    f("Keygen only", "About ${roughly(crypto)} crypto (Keygen to Lv $level)", CALCULATED)
-                },
-            ),
+            GameFormulas.xpFromLevelOne(50).let { total ->
+                table(
+                    CALCULATED, listOf("Route", "Crypto"),
+                    listOf(
+                        listOf("Unlocks only, no hardware", roughly(GameFormulas.cheapestXpPlan(total).crypto)),
+                        listOf("Unlocks + device and network V", roughly(GameFormulas.unlockRouteCrypto(total, 5, 5))),
+                        listOf("Unlocks + device and network VIII", roughly(GameFormulas.unlockRouteCrypto(total, 8, 8))),
+                        listOf("Unlocks + every device and network", roughly(GameFormulas.unlockRouteCrypto(total, GameFormulas.DEVICE_PRICES.size, GameFormulas.NETWORK_PRICES.size))),
+                        listOf("Store only, every device and network first", roughly(GameFormulas.storeOnlyCrypto(total, withHardware = true))),
+                        listOf("Store only, software alone", roughly(GameFormulas.storeOnlyCrypto(total, withHardware = false))),
+                        listOf("Keygen only", GameFormulas.keygenOnlyCrypto(total).let { (crypto, level) -> "${roughly(crypto)} (Keygen Lv $level)" }),
+                    ),
+                    "${n(total.toInt())} XP in all. Unlock routes step every downloadable app one level at a time and assume a copy one level up is always there to download. Hardware pays some XP back (devices 0.25, networks 0.20 per crypto), so it's cheaper than it looks. Free mission and streak XP lowers every row."
+                )
+            },
             h("XP to next level"),
             table(
                 CALCULATED, listOf("Level", "XP to next", "Total from Lv 1"),
