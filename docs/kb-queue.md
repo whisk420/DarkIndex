@@ -18,8 +18,6 @@ parser- or screen-text-specific (KB writing rules).
 ## A. Our own data the KB doesn't have yet
 
 ### Spam
-- **KQ-02** · Spam · Add the newer in-game readings to "Earnings by level": Lv 1 on victims 3/4/6/12 → 13/14/15/18; Spam Lv 5 on victims 2–28 → 21…36. `MEASURED` · Raw Dumps #83–#148, #200, #254
-- **KQ-03** · Spam · One small disclaimer at the bottom: the model reads 1/hr high at Spam Lv 5 (real top is 36, model 37); probably rounding. `MEASURED` · same
 - **KQ-04** · Spam · Spam collections land in your **hot wallet** in small automatic batches, where they can be stolen: one theft took 1,861 right after a 1,841 collection. Stash after big collections. `MEASURED` · Raw Dump #297 wallet history
 - **KQ-05** · Spam · Your own Spam Earnings page shows your current fee % and daily fee, already halved if you have the Elite Pass. `MEASURED` · Raw Dumps #91, #94, #254
 

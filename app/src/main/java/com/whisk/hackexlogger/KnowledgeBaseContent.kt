@@ -129,15 +129,11 @@ object KnowledgeBaseContent {
             ),
             h("Earnings by level"),
             p(
-                "Measured in-game (2026-11-22, 17 fresh uploads; victim Lv → Spam Lv: /hr). Victim 43: Lv1 18, Lv2 23, Lv3 27, Lv7 47, Lv11 69. Victim 33: Lv7 47, Lv13 81, Lv20 100. Victim 28: Lv1 18, Lv2 23, Lv6 42. Victim 7: Lv13 38, Lv20 30. Victim 19: Lv10 58. Victim 2: Lv1 13, Lv3 18, Lv7 24, Lv11 26.",
-                MEASURED
-            ),
-            p(
                 "What sets the rate is the victim's level compared with the Spam's level. Your own level plays no part, despite what the guide implies. A victim 11+ levels above the Spam pays the full bonus. A Spam above the victim's level loses 5% per level, so an over-levelled Spam earns less: Lv 20 on a Lv 7 victim pays 30/hr, Lv 13 pays 38.",
                 MEASURED
             ),
             p(
-                "Model: full-bonus rate = 13.9 + 4.3·L + 0.0645·L². Divide by ${"%.3f".format(Locale.US, GameFormulas.SPAM_MAX_BONUS)} for a victim at the Spam's own level, then +4% per level the victim is above the Spam (up to the full bonus, about 12 levels) or −5% per level it is below. Rounded, capped at 100. It reproduces all 17 uploads exactly. The guide's own curve has the wrong shape.",
+                "Model: full-bonus rate = 13.9 + 4.3·L + 0.0645·L². Divide by ${"%.3f".format(Locale.US, GameFormulas.SPAM_MAX_BONUS)} for a victim at the Spam's own level, then +4% per level the victim is above the Spam (up to the full bonus, about 12 levels) or −5% per level it is below. Rounded, capped at 100. Worked out from real uploads; the guide's own curve has the wrong shape.",
                 CALCULATED
             ),
             table(
