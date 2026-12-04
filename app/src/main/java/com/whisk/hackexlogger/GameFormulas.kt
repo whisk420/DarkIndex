@@ -160,7 +160,7 @@ object GameFormulas {
 
     /**
      * Store price of [app] at [level]: ceil(base × level^1.3), then for defensive apps × 0.85 rounded up.
-     * Exact on all 53 real Store prices seen (Lv 1–35, every app; Raw Dumps #6, #38, #41–#339), including
+     * Exact on all 71 real Store prices seen (Lv 1–37, every app; Raw Dumps #6, #38, #41–#361), including
      * Encryptor 19 = 42,973. Replaced a cubic fit that was only right between Lv 15 and 25 (Q-09, 2026-11-27).
      */
     fun storePrice(app: App, level: Int): Int? {
@@ -324,7 +324,7 @@ object GameFormulas {
     }
 
     /** XP to the next level as seen in game or in the guide (the data [xpToNext] was fitted to and is tested against). */
-    val XP_TO_NEXT_KNOWN = mapOf(1 to 589, 2 to 1_019, 3 to 1_504, 4 to 2_035, 5 to 2_605, 6 to 3_209, 7 to 3_845, 8 to 4_510, 9 to 5_202, 11 to 6_659, 12 to 7_421, 13 to 8_205, 14 to 9_008, 15 to 9_831, 16 to 10_673, 10 to 5_919, 20 to 14_209, 30 to 24_079, 35 to 29_484, 38 to 32_860, 44 to 39_888)
+    val XP_TO_NEXT_KNOWN = mapOf(1 to 589, 2 to 1_019, 3 to 1_504, 4 to 2_035, 5 to 2_605, 6 to 3_209, 7 to 3_845, 8 to 4_510, 9 to 5_202, 11 to 6_659, 12 to 7_421, 13 to 8_205, 14 to 9_008, 15 to 9_831, 16 to 10_673, 23 to 17_025, 10 to 5_919, 20 to 14_209, 30 to 24_079, 35 to 29_484, 38 to 32_860, 44 to 39_888)
 
     /**
      * XP from [level] to the next: ceil(230 × (level + 1)^1.3544). Found 2026-12-02 (Q-13 closed): matches all 21 known
@@ -425,7 +425,7 @@ object GameFormulas {
         softwareXp(app, level) / keygenFee(app, level - jump, level)!!
 
     /** Cold storage cap, known points only (guide). Q-10. */
-    val COLD_STORAGE_KNOWN = mapOf(1 to 3_000, 2 to 3_714, 3 to 4_899, 4 to 6_897, 5 to 8_841, 6 to 11_659, 7 to 15_075, 8 to 19_112, 9 to 23_789, 10 to 29_124, 11 to 35_134, 12 to 41_835, 13 to 49_241, 14 to 57_366, 16 to 75_822, 20 to 121_891, 30 to 294_147)
+    val COLD_STORAGE_KNOWN = mapOf(1 to 3_000, 2 to 3_714, 3 to 4_899, 4 to 6_897, 5 to 8_841, 6 to 11_659, 7 to 15_075, 8 to 19_112, 9 to 23_789, 10 to 29_124, 11 to 35_134, 12 to 41_835, 13 to 49_241, 14 to 57_366, 16 to 75_822, 23 to 164_783, 20 to 121_891, 30 to 294_147)
 
     /** Crypto → Credits exchange: 250:1, min 5 Credits, max 750 Credits per calendar month (guide). */
     const val CRYPTO_PER_CREDIT = 250

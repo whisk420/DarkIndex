@@ -1,0 +1,90 @@
+// APPS
+Notepad
+Wallet:
+5,779
+Credits:
+593
+SPAM
+38
+/ 48
++4
+Botnet - Hive
+1,738/hr
+41,712/day
+>
+SIPHON
+43
+3,540
+DEPLOYED EARNED
+>
+▼ Installed Applications
+List view
+Grid view
+[-]
+Antivirus
+LVL 10
+LOCKEDLVL 13 available4,457 Crypto
+Firewall
+LVL 11
+Password Encryptor
+LVL 13
+Proxy 
+ACTIVE
+32h 6m
+LVL 10
+(+5)
+LOCKEDLVL 12 available3,259 Crypto
+Trace
+LVL 7
+LOCKEDLVL 12 available4,328 Crypto
+Bypasser
+LVL 13
+Password Cracker
+LVL 13
+Spam 
+1,738/hr
+LVL 12
+Rootkit
+LVL 1
+LOCKEDLVL 2 available518 Crypto
+Siphon 
+3,540 siphoned
+LVL 8
+Keygen
+LVL 13
+Notepad
+Message Encryptor
+▼ Consumables
+[-]
+IP Scrambler
+New identity, who dis? Generates a fresh random IP. Current active bypasses against you will fail.
+Use
+x7
+System Purge
+Nuke every virus on your device. No scan, no wait, just gone. Restores 90% of lost reputation.
+Use
+x17
+EMP Pulse
+Kill switch. Cancels all pending processes against you and blocks new ones for 1 hour. 2hr cooldown.
+Use
+x16
+Wallet Shield
+Blocks crypto theft for 24 hours. 48hr cooldown between uses.
+Use
+x19
+Backdoor
+Instantly bypass the firewall. Targets with Firewall Hardening (Lv.3+) have a chance to block it. Consumed on use.
+x42
+Exploit Kit
+Skip the password crack entirely. Targets with Encryptor Hardening (Lv.3+) have a chance to block it. Consumed on use.
+x12
+Log Lock
+Locks your device log for 8 hours so attackers can't edit it. Trap a traced attacker's IP — they can't scrub their tracks. 12hr cooldown between uses. Requires app v1.3.0 or later to use.
+Use
+x9
+HOME
+SCAN
+PROCESSES
+APPS
+STORE
+CREWS

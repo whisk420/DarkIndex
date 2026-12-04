@@ -92,19 +92,19 @@ class KnowledgeBaseTest {
 
     @Test
     fun storePricesMatchEveryRealStorePrice() {
-        // Every real Store price recorded: Raw Dumps #6 and #38 (Lv 19–35) and the R4 reboot run #41–#339 (Lv 1–11)
+        // Every real Store price recorded: Raw Dumps #6 and #38 (Lv 19–35) and the R4 reboot run #41–#361 (Lv 1–14), plus Keygen 32–37 from the R3 run in the wallet history (#361)
         val real = listOf(
-            "Keygen" to listOf(1 to 600, 2 to 1_478, 3 to 2_503, 4 to 3_638, 5 to 4_862, 6 to 6_163, 7 to 7_530, 8 to 8_958, 9 to 10_440, 10 to 11_972, 11 to 13_551, 21 to 31_408, 25 to 39_398, 35 to 61_016),
-            "Bypasser" to listOf(2 to 1_970, 3 to 3_337, 6 to 8_217, 9 to 13_919, 21 to 41_877, 34 to 78_346),
-            "Password Cracker" to listOf(2 to 2_709, 3 to 4_589, 6 to 11_298, 9 to 19_139, 35 to 111_862),
-            "Firewall" to listOf(2 to 1_675, 3 to 2_837, 5 to 5_511, 6 to 6_985, 21 to 35_596, 32 to 61_547),
-            "Password Encryptor" to listOf(2 to 2_303, 3 to 3_901, 19 to 42_973, 34 to 91_567),
-            "Spam" to listOf(1 to 1_800, 2 to 4_433, 6 to 18_488, 21 to 94_224),
-            "Siphon" to listOf(1 to 1_600, 2 to 3_940, 4 to 9_701, 26 to 110_557),
+            "Keygen" to listOf(1 to 600, 2 to 1_478, 3 to 2_503, 4 to 3_638, 5 to 4_862, 6 to 6_163, 7 to 7_530, 8 to 8_958, 9 to 10_440, 10 to 11_972, 11 to 13_551, 12 to 15_174, 13 to 16_838, 14 to 18_541, 21 to 31_408, 25 to 39_398, 32 to 54_306, 33 to 56_523, 34 to 58_759, 35 to 61_016, 36 to 63_292, 37 to 65_587),
+            "Bypasser" to listOf(2 to 1_970, 3 to 3_337, 6 to 8_217, 9 to 13_919, 14 to 24_721, 21 to 41_877, 34 to 78_346),
+            "Password Cracker" to listOf(2 to 2_709, 3 to 4_589, 6 to 11_298, 9 to 19_139, 14 to 33_991, 35 to 111_862),
+            "Firewall" to listOf(2 to 1_675, 3 to 2_837, 5 to 5_511, 6 to 6_985, 12 to 17_198, 21 to 35_596, 32 to 61_547),
+            "Password Encryptor" to listOf(2 to 2_303, 3 to 3_901, 14 to 28_893, 19 to 42_973, 34 to 91_567),
+            "Spam" to listOf(1 to 1_800, 2 to 4_433, 6 to 18_488, 13 to 50_513, 21 to 94_224),
+            "Siphon" to listOf(1 to 1_600, 2 to 3_940, 4 to 9_701, 9 to 27_838, 26 to 110_557),
             "Rootkit" to listOf(1 to 1_400, 2 to 3_448, 7 to 17_570),
-            "Antivirus" to listOf(1 to 850, 2 to 2_094, 6 to 8_731, 31 to 73_824),
-            "Proxy" to listOf(1 to 765, 2 to 1_885, 21 to 40_046, 28 to 58_207),
-            "Trace" to listOf(1 to 765, 2 to 1_885, 3 to 3_192, 30 to 63_669),
+            "Antivirus" to listOf(1 to 850, 2 to 2_094, 6 to 8_731, 11 to 19_198, 31 to 73_824),
+            "Proxy" to listOf(1 to 765, 2 to 1_885, 11 to 17_278, 21 to 40_046, 28 to 58_207),
+            "Trace" to listOf(1 to 765, 2 to 1_885, 3 to 3_192, 8 to 11_421, 30 to 63_669),
         )
         for ((name, rows) in real) {
             val app = GameFormulas.App.values().first { it.displayName == name }
@@ -168,7 +168,8 @@ class KnowledgeBaseTest {
         // Raw Dump #289: 9 at Lv 5–8, jumps 1 to 5, incl. Proxy (+5 Ghost bonus) keyed from its base Lv1 like Trace;
         // Raw Dump #343: 6 at Lv 2–14, jumps 1 to 13 (Proxy 1 → 14 = 39% of the Store price)
         for ((fixture, rows) in listOf("own_apps_locked_2026-11-24.txt" to 9, "own_apps_locked_r4_2026-11-27.txt" to 8,
-                "own_apps_locked_r4_lv5_2026-11-28.txt" to 9, "own_apps_locked_r4_lv16_2026-11-30.txt" to 6)) {
+                "own_apps_locked_r4_lv5_2026-11-28.txt" to 9, "own_apps_locked_r4_lv16_2026-11-30.txt" to 6,
+                "own_apps_locked_r4_lv23_2026-12-04.txt" to 4)) {
         val apps = OwnAppsParser.parse(TestEnv.fixture(fixture).split("\n"))!!
         assertEquals(fixture, rows, apps.lockedPrices.size)
         for ((name, price) in apps.lockedPrices) {

@@ -53,7 +53,7 @@ parser- or screen-text-specific (KB writing rules).
 - **KQ-35** · Software · Message Encryptor is crew-wide: if the hacked member has it, every chat post shows [Message Encrypted]; some crews require it. Make Proxy + Message Encryptor a crew standard. `GUIDE` · guide §2, §18
 
 ### Wallet
-- **KQ-36** · Wallet · Cold storage cap formula ≈ 133.33 × (level + 0.5)^2.25 + 2,664: within 4 Crypto of every cap we know from Lv 1 to 30, so it can fill the table for every level (Q-10). The Lv 4 reading of 6,897 (from a target's wallet) disagrees (formula 6,596) and should be re-checked. `CALCULATED` · caps from Raw Dumps #52–#351
+- **KQ-36** · Wallet · Cold storage cap formula ≈ 133.33 × (level + 0.5)^2.25 + 2,664: within 4 Crypto of every cap we know from Lv 1 to 30, so it can fill the table for every level (Q-10). Confirmed since: it predicted the Lv 23 cap (164,782) one Crypto off the real 164,783 (Raw Dump #358). The Lv 4 reading of 6,897 (from a target's wallet) disagrees (formula 6,596) and should be re-checked. `CALCULATED` · caps from Raw Dumps #52–#351
 - **KQ-37** · Wallet · The level-up popup's "Cold storage +N" number is wrong every time (Lv 12 said +9,727, real +6,701); check your Wallet for the real cap. `MEASURED` · Raw Dumps #162, #297, #311, #316
 - **KQ-38** · Wallet · The "Cold Storage is full, upgrade your device" message is misleading: the cap follows your player level, not your device. `MEASURED` · Raw Dump #112
 - **KQ-39** · Wallet · Steals under 10 Crypto pay no gas (10% rounds down to 0). `MEASURED` · Raw Dump #123
